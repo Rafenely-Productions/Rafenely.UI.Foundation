@@ -112,4 +112,68 @@ public sealed class RafenelyMainLayoutTests : BunitContext
         Assert.Equal("light", cut.Find(".rf-shell").GetAttribute("data-theme"));
         Assert.Equal("light", preferences.Get(RafenelyUIOptions.ThemePreferenceKey, "dark"));
     }
+
+    [Fact]
+    public void RafenelyMainLayout_ShouldRenderAppearanceDataAttributesAndInlineCssVariables()
+    {
+        Services.AddRafenelyUI();
+
+        var cut = Render<RafenelyMainLayout>();
+
+        var shell = cut.Find(".rf-shell");
+        Assert.Equal("dark", shell.GetAttribute("data-theme"));
+        Assert.Equal("direct", shell.GetAttribute("data-vibe"));
+        Assert.Equal("comfortable", shell.GetAttribute("data-density"));
+        Assert.Equal("auto", shell.GetAttribute("data-nav-mode"));
+
+        var style = shell.GetAttribute("style") ?? string.Empty;
+        Assert.Contains("--rafenely-font-scale: 1.00;", style);
+        Assert.Contains("--rafenely-font-ui:", style);
+        Assert.Contains("--rafenely-font-reading:", style);
+        Assert.Contains("--rafenely-font-mono:", style);
+        Assert.Contains("--rafenely-scale-ui: 1.00;", style);
+        Assert.Contains("--rafenely-scale-reading: 1.00;", style);
+        Assert.Contains("--rafenely-scale-terminal: 1.00;", style);
+
+        Assert.Equal("auto", cut.Find(".rf-nav").GetAttribute("data-nav-mode"));
+    }
+
+    [Fact]
+    public async Task RafenelyMainLayout_ShouldReRenderImmediately_WhenAppearanceServiceChangedFires()
+    {
+        Services.AddRafenelyUI();
+        var appearance = Services.GetRequiredService<IRafenelyAppearanceService>();
+
+        var cut = Render<RafenelyMainLayout>();
+
+        await appearance.SetThemeAsync(RafenelyUIOptions.LightTheme);
+        await appearance.SetVibePackAsync(BuiltInVibePacks.NintendoId);
+        await appearance.SetDensityAsync(UiDensity.Compact);
+        await appearance.SetNavigationLayoutModeAsync(NavigationLayoutMode.CompactRail);
+        await appearance.SetFontScalePresetAsync(FontScalePreset.Large);
+        await appearance.SetSurfaceTypographyAsync(
+            AppearanceSurface.Reading,
+            new SurfaceTypographyOverride(FontFamilyPreset.Editorial, 1.25));
+        await appearance.SetSurfaceTypographyAsync(
+            AppearanceSurface.Terminal,
+            new SurfaceTypographyOverride(null, 0.90));
+
+        cut.WaitForAssertion(() =>
+        {
+            var shell = cut.Find(".rf-shell");
+            Assert.Equal("light", shell.GetAttribute("data-theme"));
+            Assert.Equal("nintendo", shell.GetAttribute("data-vibe"));
+            Assert.Equal("compact", shell.GetAttribute("data-density"));
+            Assert.Equal("compact-rail", shell.GetAttribute("data-nav-mode"));
+
+            var style = shell.GetAttribute("style") ?? string.Empty;
+            Assert.Contains("--rafenely-font-scale: 1.15;", style);
+            Assert.Contains("--rafenely-scale-ui: 1.15;", style);
+            Assert.Contains("--rafenely-scale-reading: 1.25;", style);
+            Assert.Contains("--rafenely-scale-terminal: 0.90;", style);
+            Assert.Contains(AppearanceTypographyDefaults.EditorialFontStack, style);
+
+            Assert.Equal("compact-rail", cut.Find(".rf-nav").GetAttribute("data-nav-mode"));
+        });
+    }
 }

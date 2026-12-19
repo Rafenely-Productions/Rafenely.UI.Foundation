@@ -490,3 +490,6 @@ $RECYCLE.BIN/
 .DS_Store
 .idea/
 .vscode/
+Library/
+.local/
+.nuget/

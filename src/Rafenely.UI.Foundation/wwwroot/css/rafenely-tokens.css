@@ -2,6 +2,8 @@
    Rafenely.UI.Foundation — Design Tokens
    Dark mode is the default theme (:root and [data-theme="dark"]).
    Light mode is activated via [data-theme="light"].
+   Vibe packs are activated via [data-vibe="direct"] (default) and [data-vibe="nintendo"].
+   Compact spacing density is activated via [data-density="compact"].
    ========================================================================== */
 
 :root,
@@ -54,6 +56,21 @@
     --rf-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
     --rf-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
 
+    /* Built-in system font stacks & reactive appearance surface tokens */
+    --rafenely-font-stack-system: var(--rf-font-sans);
+    --rafenely-font-stack-humanist: "Avenir Next", "Segoe UI", "Trebuchet MS", "Gill Sans", Cantarell, Ubuntu, sans-serif;
+    --rafenely-font-stack-editorial: Georgia, "Iowan Old Style", "Palatino Linotype", Cambria, "Times New Roman", serif;
+    --rafenely-font-stack-mono: var(--rf-font-mono);
+
+    --rafenely-font-scale: 1.00;
+    --rafenely-font-ui: var(--rf-font-sans);
+    --rafenely-font-reading: var(--rf-font-sans);
+    --rafenely-font-mono: var(--rf-font-mono);
+
+    --rafenely-scale-ui: var(--rafenely-font-scale);
+    --rafenely-scale-reading: var(--rafenely-font-scale);
+    --rafenely-scale-terminal: var(--rafenely-font-scale);
+
     --rf-text-xs: 0.75rem;
     --rf-text-sm: 0.875rem;
     --rf-text-base: 1rem;
@@ -90,8 +107,24 @@
 
     /* Shell dimensions */
     --rf-sidebar-width: 248px;
+    --rf-rail-width: 72px;
     --rf-bottom-nav-height: 64px;
     --rf-content-max-width: 960px;
+
+    /* Density & tactile chrome tokens */
+    --rf-border-width: 1px;
+    --rf-control-border-width: 1px;
+    --rf-nav-active-border: transparent;
+    --rf-tactile-press-y: 0px;
+    --rf-tactile-shadow: none;
+    --rf-card-padding: var(--rf-space-5);
+    --rf-section-gap: var(--rf-space-6);
+    --rf-control-padding-y: var(--rf-space-2);
+    --rf-control-padding-x: var(--rf-space-4);
+    --rf-main-padding-y: var(--rf-space-8);
+    --rf-main-padding-x: var(--rf-space-6);
+    --rf-nav-item-padding-y: var(--rf-space-3);
+    --rf-nav-item-padding-x: var(--rf-space-3);
 
     /* Motion */
     --rf-transition-fast: 140ms ease;
@@ -153,6 +186,191 @@
     --rf-shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.12);
 }
 
+/* ==========================================================================
+   Vibe Pack: Direct ("direct") — Clean, sober, utilitarian default
+   ========================================================================== */
+
+[data-vibe="direct"] {
+    --rf-border-width: 1px;
+    --rf-control-border-width: 1px;
+    --rf-nav-active-border: transparent;
+    --rf-tactile-press-y: 0px;
+    --rf-tactile-shadow: none;
+}
+
+/* ==========================================================================
+   Vibe Pack: Nintendo ("nintendo") — Playful, tactile, crisp high-contrast
+   ========================================================================== */
+
+[data-vibe="nintendo"],
+[data-vibe="nintendo"][data-theme="dark"] {
+    /* Surfaces */
+    --rf-bg-canvas: #141824;
+    --rf-bg-surface: #1d2335;
+    --rf-bg-surface-elevated: #262e45;
+    --rf-bg-surface-hover: #2e3854;
+    --rf-bg-nav: #191f30;
+    --rf-bg-input: #111623;
+
+    /* High-contrast crisp cartridge borders */
+    --rf-border-subtle: rgba(241, 245, 249, 0.24);
+    --rf-border-strong: rgba(241, 245, 249, 0.56);
+    --rf-border-focus: #00d2ff;
+
+    /* Vibrant Nintendo-inspired accent palette */
+    --rf-accent: #ff4757;
+    --rf-accent-hover: #ff2e43;
+    --rf-accent-subtle: rgba(255, 71, 87, 0.2);
+    --rf-accent-contrast: #ffffff;
+
+    /* Semantic accents tuned for crisp contrast */
+    --rf-info: #00d2ff;
+    --rf-info-bg: rgba(0, 210, 255, 0.16);
+    --rf-info-border: rgba(0, 210, 255, 0.48);
+
+    --rf-success: #2ed573;
+    --rf-success-bg: rgba(46, 213, 115, 0.16);
+    --rf-success-border: rgba(46, 213, 115, 0.48);
+
+    --rf-warning: #ffa502;
+    --rf-warning-bg: rgba(255, 165, 2, 0.18);
+    --rf-warning-border: rgba(255, 165, 2, 0.5);
+
+    --rf-error: #ff5263;
+    --rf-error-bg: rgba(255, 82, 99, 0.18);
+    --rf-error-border: rgba(255, 82, 99, 0.52);
+
+    /* Cartridge / pill radii */
+    --rf-radius-sm: 0.625rem;
+    --rf-radius-md: 0.95rem;
+    --rf-radius-lg: 1.25rem;
+    --rf-radius-xl: 1.625rem;
+
+    /* Solid tactile shadows & borders */
+    --rf-border-width: 2px;
+    --rf-control-border-width: 2px;
+    --rf-nav-active-border: var(--rf-accent);
+    --rf-shadow-sm: 0 3px 0 #090c14;
+    --rf-shadow-md: 0 5px 0 #090c14;
+    --rf-shadow-lg: 0 8px 0 #090c14;
+    --rf-tactile-shadow: 0 3px 0 #090c14;
+    --rf-tactile-press-y: 2px;
+
+    /* Snappy tactile transitions */
+    --rf-transition-fast: 110ms cubic-bezier(0.22, 1, 0.36, 1);
+    --rf-transition-normal: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-vibe="nintendo"][data-theme="light"] {
+    /* Surfaces */
+    --rf-bg-canvas: #f2f4f8;
+    --rf-bg-surface: #ffffff;
+    --rf-bg-surface-elevated: #ffffff;
+    --rf-bg-surface-hover: #edf2ff;
+    --rf-bg-nav: #ffffff;
+    --rf-bg-input: #f8fafc;
+
+    /* High-contrast crisp cartridge borders */
+    --rf-border-subtle: #cbd5e1;
+    --rf-border-strong: #1e293b;
+    --rf-border-focus: #0099e5;
+
+    /* Typography colors */
+    --rf-text-primary: #0f172a;
+    --rf-text-secondary: #334155;
+    --rf-text-muted: #64748b;
+    --rf-text-inverse: #ffffff;
+
+    /* Vibrant signature red accent */
+    --rf-accent: #e60012;
+    --rf-accent-hover: #c4000f;
+    --rf-accent-subtle: rgba(230, 0, 18, 0.12);
+    --rf-accent-contrast: #ffffff;
+
+    /* Semantic accents */
+    --rf-info: #0088cc;
+    --rf-info-bg: rgba(0, 136, 204, 0.12);
+    --rf-info-border: rgba(0, 136, 204, 0.42);
+
+    --rf-success: #009e60;
+    --rf-success-bg: rgba(0, 158, 96, 0.12);
+    --rf-success-border: rgba(0, 158, 96, 0.42);
+
+    --rf-warning: #d97706;
+    --rf-warning-bg: rgba(217, 119, 6, 0.14);
+    --rf-warning-border: rgba(217, 119, 6, 0.44);
+
+    --rf-error: #e60012;
+    --rf-error-bg: rgba(230, 0, 18, 0.12);
+    --rf-error-border: rgba(230, 0, 18, 0.44);
+
+    /* Solid tactile shadows */
+    --rf-shadow-sm: 0 3px 0 #cbd5e1;
+    --rf-shadow-md: 0 5px 0 #94a3b8;
+    --rf-shadow-lg: 0 8px 0 #64748b;
+    --rf-tactile-shadow: 0 3px 0 #94a3b8;
+}
+
+/* ==========================================================================
+   Density: Compact ("[data-density='compact']")
+   ========================================================================== */
+
+[data-density="compact"] {
+    --rf-card-padding: var(--rf-space-3);
+    --rf-section-gap: var(--rf-space-4);
+    --rf-control-padding-y: var(--rf-space-1);
+    --rf-control-padding-x: var(--rf-space-3);
+    --rf-main-padding-y: var(--rf-space-4);
+    --rf-main-padding-x: var(--rf-space-4);
+    --rf-nav-item-padding-y: var(--rf-space-2);
+    --rf-nav-item-padding-x: var(--rf-space-2);
+    --rf-sidebar-width: 216px;
+    --rf-rail-width: 60px;
+    --rf-bottom-nav-height: 54px;
+}
+
+/* ==========================================================================
+   Typography Surface Utilities
+   Reusable classes for host applications: UI, Reading/Notes, Terminal/Code
+   ========================================================================== */
+
+.rafenely-surface-ui {
+    font-family: var(--rafenely-font-ui, var(--rf-font-sans));
+    font-size: calc(1rem * var(--rafenely-scale-ui, var(--rafenely-font-scale, 1)));
+    --rf-text-xs: calc(0.75rem * var(--rafenely-scale-ui, var(--rafenely-font-scale, 1)));
+    --rf-text-sm: calc(0.875rem * var(--rafenely-scale-ui, var(--rafenely-font-scale, 1)));
+    --rf-text-base: calc(1rem * var(--rafenely-scale-ui, var(--rafenely-font-scale, 1)));
+    --rf-text-lg: calc(1.125rem * var(--rafenely-scale-ui, var(--rafenely-font-scale, 1)));
+    --rf-text-xl: calc(1.375rem * var(--rafenely-scale-ui, var(--rafenely-font-scale, 1)));
+    --rf-text-2xl: calc(1.75rem * var(--rafenely-scale-ui, var(--rafenely-font-scale, 1)));
+}
+
+.rafenely-surface-reading {
+    font-family: var(--rafenely-font-reading, var(--rf-font-sans));
+    font-size: calc(1rem * var(--rafenely-scale-reading, var(--rafenely-font-scale, 1)));
+    line-height: var(--rf-line-height-relaxed);
+}
+
+.rafenely-surface-terminal {
+    font-family: var(--rafenely-font-mono, var(--rf-font-mono));
+    font-size: calc(0.9375rem * var(--rafenely-scale-terminal, var(--rafenely-font-scale, 1)));
+    line-height: var(--rf-line-height-normal);
+}
+
+/* ==========================================================================
+   Reduced Motion Accessibility
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    :root,
+    [data-vibe="direct"],
+    [data-vibe="nintendo"] {
+        --rf-transition-fast: 0ms linear;
+        --rf-transition-normal: 0ms linear;
+        --rf-tactile-press-y: 0px;
+    }
+}
+
 /* Base defaults */
 html,
 body {
@@ -160,7 +378,7 @@ body {
     padding: 0;
     background-color: var(--rf-bg-canvas);
     color: var(--rf-text-primary);
-    font-family: var(--rf-font-sans);
+    font-family: var(--rafenely-font-ui, var(--rf-font-sans));
     line-height: var(--rf-line-height-normal);
     -webkit-font-smoothing: antialiased;
 }

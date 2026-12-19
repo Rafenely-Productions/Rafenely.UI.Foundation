@@ -1,10 +1,11 @@
 using Rafenely.UI.Foundation.Abstractions;
+using Rafenely.UI.Foundation.Services;
 
 namespace Rafenely.UI.Foundation.Configuration;
 
 /// <summary>
 /// Fluent configuration options for registering Rafenely UI Foundation navigation items,
-/// theme defaults, and modular settings sections.
+/// theme defaults, vibe packs, and modular settings sections.
 /// </summary>
 public sealed class RafenelyUIOptions
 {
@@ -23,8 +24,14 @@ public sealed class RafenelyUIOptions
     /// </summary>
     public const string LightTheme = "light";
 
+    /// <summary>
+    /// Identifier for the default built-in vibe pack (<c>"direct"</c>).
+    /// </summary>
+    public const string DefaultVibePackId = BuiltInVibePacks.DirectId;
+
     private readonly List<NavItem> _navItems = [];
     private readonly List<Type> _settingSectionTypes = [];
+    private readonly List<VibePackDefinition> _vibePacks = [];
 
     /// <summary>
     /// Gets or sets the application title displayed in the navigation shell header.
@@ -37,6 +44,12 @@ public sealed class RafenelyUIOptions
     public string DefaultTheme { get; set; } = DarkTheme;
 
     /// <summary>
+    /// Gets or sets the fallback vibe pack identifier used when no user preference is persisted.
+    /// Defaults to <see cref="DefaultVibePackId"/>.
+    /// </summary>
+    public string DefaultVibePack { get; set; } = DefaultVibePackId;
+
+    /// <summary>
     /// Gets the navigation items registered through this options builder.
     /// </summary>
     public IReadOnlyList<NavItem> NavItems => _navItems.AsReadOnly();
@@ -45,6 +58,11 @@ public sealed class RafenelyUIOptions
     /// Gets the <see cref="ISettingSection"/> implementation types registered through this options builder.
     /// </summary>
     public IReadOnlyList<Type> SettingSectionTypes => _settingSectionTypes.AsReadOnly();
+
+    /// <summary>
+    /// Gets the custom <see cref="VibePackDefinition"/> entries registered through this options builder.
+    /// </summary>
+    public IReadOnlyList<VibePackDefinition> VibePacks => _vibePacks.AsReadOnly();
 
     /// <summary>
     /// Configures the application title shown in the shell navigation header.
@@ -111,6 +129,75 @@ public sealed class RafenelyUIOptions
 
         _navItems.Add(item);
         return this;
+    }
+
+    /// <summary>
+    /// Configures the default vibe pack identifier used when no user preference is stored.
+    /// </summary>
+    /// <param name="vibePackId">The non-empty identifier of a built-in or custom vibe pack.</param>
+    /// <returns>The current <see cref="RafenelyUIOptions"/> instance for fluent chaining.</returns>
+    public RafenelyUIOptions WithDefaultVibePack(string vibePackId)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(vibePackId);
+        DefaultVibePack = vibePackId.Trim().ToLowerInvariant();
+        return this;
+    }
+
+    /// <summary>
+    /// Registers a custom <see cref="VibePackDefinition"/> or overrides an existing vibe pack with the same identifier.
+    /// </summary>
+    /// <param name="vibePack">The vibe pack definition to register.</param>
+    /// <returns>The current <see cref="RafenelyUIOptions"/> instance for fluent chaining.</returns>
+    public RafenelyUIOptions AddVibePack(VibePackDefinition vibePack)
+    {
+        var normalized = VibePackRegistry.ValidateAndNormalize(vibePack);
+        var existingIndex = _vibePacks.FindIndex(p => string.Equals(p.Id, normalized.Id, StringComparison.OrdinalIgnoreCase));
+
+        if (existingIndex >= 0)
+        {
+            _vibePacks[existingIndex] = normalized;
+        }
+        else
+        {
+            _vibePacks.Add(normalized);
+        }
+
+        return this;
+    }
+
+    /// <summary>
+    /// Registers a custom vibe pack using individual descriptor parameters.
+    /// </summary>
+    /// <param name="id">Unique case-insensitive identifier for the vibe pack.</param>
+    /// <param name="displayName">Human-readable display name shown in settings.</param>
+    /// <param name="description">Short description of the vibe pack visual style.</param>
+    /// <param name="cssAttributeValue">Optional <c>data-vibe</c> attribute value. Defaults to <paramref name="id"/>.</param>
+    /// <param name="supportsDarkMode">Whether the pack supports dark theme.</param>
+    /// <param name="supportsLightMode">Whether the pack supports light theme.</param>
+    /// <param name="enableTactileMotion">Whether the pack enables playful press micro-motion.</param>
+    /// <param name="soundProfileId">Optional sound profile identifier for future audio integrations.</param>
+    /// <returns>The current <see cref="RafenelyUIOptions"/> instance for fluent chaining.</returns>
+    public RafenelyUIOptions AddVibePack(
+        string id,
+        string displayName,
+        string description,
+        string? cssAttributeValue = null,
+        bool supportsDarkMode = true,
+        bool supportsLightMode = true,
+        bool enableTactileMotion = false,
+        string? soundProfileId = null)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(id);
+
+        return AddVibePack(new VibePackDefinition(
+            Id: id,
+            DisplayName: displayName,
+            Description: description,
+            CssAttributeValue: string.IsNullOrWhiteSpace(cssAttributeValue) ? id : cssAttributeValue,
+            SupportsDarkMode: supportsDarkMode,
+            SupportsLightMode: supportsLightMode,
+            EnableTactileMotion: enableTactileMotion,
+            SoundProfileId: soundProfileId));
     }
 
     /// <summary>

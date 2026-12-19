@@ -13,6 +13,7 @@ public static class ServiceCollectionExtensions
 {
     /// <summary>
     /// Registers Rafenely UI Foundation services, including <see cref="NavigationRegistry"/>,
+    /// <see cref="IVibePackRegistry"/>, <see cref="IRafenelyAppearanceService"/>,
     /// <see cref="IAppFeedbackService"/>, a default in-memory <see cref="IPreferencesStore"/> fallback,
     /// and any configured <see cref="ISettingSection"/> implementations.
     /// </summary>
@@ -30,8 +31,11 @@ public static class ServiceCollectionExtensions
 
         services.AddSingleton(options);
         services.AddSingleton(new NavigationRegistry(options.NavItems));
+        services.TryAddSingleton<IVibePackRegistry>(
+            new VibePackRegistry(options.VibePacks, options.DefaultVibePack));
         services.AddScoped<IAppFeedbackService, AppFeedbackService>();
         services.TryAddSingleton<IPreferencesStore, InMemoryPreferencesStore>();
+        services.TryAddScoped<IRafenelyAppearanceService, RafenelyAppearanceService>();
 
         foreach (var sectionType in options.SettingSectionTypes)
         {

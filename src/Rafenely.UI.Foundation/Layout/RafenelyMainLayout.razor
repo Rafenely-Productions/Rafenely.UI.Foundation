@@ -2,19 +2,33 @@
 @implements IDisposable
 
 @inject IAppFeedbackService FeedbackService
-@inject IPreferencesStore PreferencesStore
+@inject IRafenelyAppearanceService AppearanceService
 @inject RafenelyUIOptions Options
 
-<div class="rf-shell" data-theme="@_currentTheme">
+@{
+    var state = AppearanceService.Current;
+    var activeVibe = AppearanceService.ActiveVibePack;
+    var navModeAttribute = state.NavigationLayoutMode.ToCssAttributeValue();
+    var densityAttribute = state.Density.ToCssAttributeValue();
+}
+
+<div class="rf-shell rafenely-surface-ui"
+     data-theme="@state.Theme"
+     data-vibe="@activeVibe.CssAttributeValue"
+     data-density="@densityAttribute"
+     data-nav-mode="@navModeAttribute"
+     style="@AppearanceService.GetInlineCssVariables()">
     <aside class="rf-sidebar">
-        <NavMenu />
+        <NavMenu LayoutMode="@state.NavigationLayoutMode" />
     </aside>
 
     <main class="rf-main">
         <div class="rf-content">
-            <CascadingValue Name="RafenelyTheme" Value="@_currentTheme">
-                <CascadingValue Name="OnRafenelyThemeChanged" Value="@_themeChangedCallback">
-                    @Body
+            <CascadingValue Name="RafenelyAppearance" Value="@state">
+                <CascadingValue Name="RafenelyTheme" Value="@state.Theme">
+                    <CascadingValue Name="OnRafenelyThemeChanged" Value="@_themeChangedCallback">
+                        @Body
+                    </CascadingValue>
                 </CascadingValue>
             </CascadingValue>
         </div>
@@ -44,29 +58,28 @@
 </div>
 
 @code {
-    private string _currentTheme = RafenelyUIOptions.DarkTheme;
     private EventCallback<string> _themeChangedCallback;
     private bool _disposed;
 
     /// <inheritdoc />
     protected override void OnInitialized()
     {
-        var persistedTheme = PreferencesStore.Get(
-            RafenelyUIOptions.ThemePreferenceKey,
-            Options.DefaultTheme);
+        _themeChangedCallback = EventCallback.Factory.Create<string>(this, HandleThemeChangedAsync);
 
-        _currentTheme = RafenelyUIOptions.NormalizeTheme(persistedTheme, Options.DefaultTheme);
-        _themeChangedCallback = EventCallback.Factory.Create<string>(this, HandleThemeChanged);
-
-        FeedbackService.OnChange += HandleFeedbackChanged;
+        FeedbackService.OnChange += HandleStateNotification;
+        AppearanceService.Changed += HandleStateNotification;
     }
 
-    private void HandleThemeChanged(string theme)
+    private async Task HandleThemeChangedAsync(string theme)
     {
-        _currentTheme = RafenelyUIOptions.NormalizeTheme(theme, Options.DefaultTheme);
+        var normalized = RafenelyUIOptions.NormalizeTheme(theme, Options.DefaultTheme);
+        if (!string.Equals(AppearanceService.Current.Theme, normalized, StringComparison.Ordinal))
+        {
+            await AppearanceService.SetThemeAsync(normalized);
+        }
     }
 
-    private void HandleFeedbackChanged()
+    private void HandleStateNotification()
     {
         if (_disposed)
         {
@@ -80,6 +93,7 @@
     public void Dispose()
     {
         _disposed = true;
-        FeedbackService.OnChange -= HandleFeedbackChanged;
+        FeedbackService.OnChange -= HandleStateNotification;
+        AppearanceService.Changed -= HandleStateNotification;
     }
 }
