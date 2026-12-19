@@ -29,10 +29,12 @@
     flex-direction: column;
     gap: var(--rf-space-4);
     padding: var(--rf-card-padding);
-    border-radius: var(--rf-radius-lg);
-    border: var(--rf-border-width) solid var(--rf-border-subtle);
+    border-radius: var(--rafenely-card-radius);
+    border: var(--rafenely-border-width) solid var(--rf-border-subtle);
     background-color: var(--rf-bg-surface);
-    box-shadow: var(--rf-shadow-sm);
+    background-image: var(--rafenely-card-bg-gradient);
+    box-shadow: var(--rafenely-card-shadow);
+    transition: background-color var(--rf-transition-normal), border-color var(--rf-transition-normal), border-radius var(--rf-transition-normal), box-shadow var(--rf-transition-normal);
 }
 
 .rf-settings-card-header {
@@ -80,22 +82,23 @@
     align-self: flex-start;
     padding: var(--rf-space-1);
     gap: var(--rf-space-1);
-    border-radius: var(--rf-radius-md);
-    border: var(--rf-control-border-width) solid var(--rf-border-subtle);
+    border-radius: var(--rafenely-control-radius);
+    border: var(--rafenely-border-width) solid var(--rf-border-subtle);
     background-color: var(--rf-bg-canvas);
 }
 
 .rf-theme-option {
     appearance: none;
-    border: var(--rf-control-border-width) solid transparent;
-    border-radius: var(--rf-radius-sm);
+    border: var(--rafenely-border-width) solid transparent;
+    border-radius: var(--rafenely-control-radius);
     background: transparent;
     color: var(--rf-text-secondary);
     padding: var(--rf-control-padding-y) var(--rf-control-padding-x);
     font-size: var(--rf-text-sm);
     font-weight: 500;
     cursor: pointer;
-    transition: background-color var(--rf-transition-fast), color var(--rf-transition-fast), transform var(--rf-transition-fast), box-shadow var(--rf-transition-fast);
+    user-select: none;
+    transition: background-color var(--rf-transition-fast), color var(--rf-transition-fast), border-color var(--rf-transition-fast), transform var(--rf-transition-fast), box-shadow var(--rf-transition-fast);
 }
 
 .rf-theme-option:hover:not(:disabled) {
@@ -103,8 +106,14 @@
     background-color: var(--rf-bg-surface-hover);
 }
 
+.rf-theme-option:focus-visible {
+    outline: 2px solid var(--rafenely-accent-secondary);
+    outline-offset: 2px;
+}
+
 .rf-theme-option:active:not(:disabled) {
-    transform: translateY(var(--rf-tactile-press-y));
+    transform: var(--rafenely-control-press-transform);
+    box-shadow: var(--rafenely-control-shadow-active);
 }
 
 .rf-theme-option:disabled {
@@ -114,8 +123,10 @@
 
 .rf-theme-option--active {
     background-color: var(--rf-accent);
+    background-image: var(--rafenely-control-bg-gradient);
+    border-color: var(--rafenely-control-active-border);
     color: var(--rf-accent-contrast);
-    box-shadow: var(--rf-tactile-shadow);
+    box-shadow: var(--rafenely-control-shadow);
 }
 
 .rf-theme-option--active:hover:not(:disabled) {
@@ -129,36 +140,178 @@
     gap: var(--rf-space-3);
 }
 
+@media (min-width: 860px) {
+    .rf-vibe-grid {
+        grid-template-columns: repeat(2, minmax(220px, 1fr));
+    }
+}
+
 .rf-vibe-card {
     appearance: none;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: var(--rf-space-2);
+    gap: var(--rf-space-3);
     padding: var(--rf-space-4);
     text-align: left;
-    border-radius: var(--rf-radius-md);
-    border: var(--rf-control-border-width) solid var(--rf-border-subtle);
+    border-radius: var(--rafenely-card-radius);
+    border: var(--rafenely-border-width) solid var(--rf-border-subtle);
     background-color: var(--rf-bg-canvas);
+    background-image: var(--rafenely-card-bg-gradient);
     color: var(--rf-text-primary);
     cursor: pointer;
-    box-shadow: var(--rf-tactile-shadow);
+    user-select: none;
+    box-shadow: var(--rafenely-card-shadow);
     transition: border-color var(--rf-transition-fast), background-color var(--rf-transition-fast), transform var(--rf-transition-fast), box-shadow var(--rf-transition-fast);
 }
 
 .rf-vibe-card:hover {
     border-color: var(--rf-border-strong);
     background-color: var(--rf-bg-surface-hover);
+    transform: var(--rafenely-card-hover-transform);
+    box-shadow: var(--rafenely-card-hover-shadow);
+}
+
+.rf-vibe-card:focus-visible {
+    outline: 2px solid var(--rafenely-accent-secondary);
+    outline-offset: 2px;
 }
 
 .rf-vibe-card:active {
-    transform: translateY(var(--rf-tactile-press-y));
-    box-shadow: none;
+    transform: var(--rafenely-control-press-transform);
+    box-shadow: var(--rafenely-control-shadow-active);
 }
 
 .rf-vibe-card--active {
     border-color: var(--rf-accent);
     background-color: var(--rf-accent-subtle);
+    box-shadow: var(--rafenely-card-active-shadow);
+}
+
+/* Live self-styled mini preview swatch inheriting tokens solely from its own data-vibe + data-theme */
+.rf-vibe-swatch {
+    display: grid;
+    grid-template-columns: 30% 1fr;
+    width: 100%;
+    height: 78px;
+    overflow: hidden;
+    pointer-events: none;
+    border-radius: var(--rafenely-card-radius);
+    border: var(--rafenely-border-width) solid var(--rf-border-strong);
+    background-color: var(--rf-bg-canvas);
+    background-image: var(--rafenely-canvas-pattern);
+    background-size: var(--rafenely-canvas-pattern-size);
+    color: var(--rf-text-primary);
+    box-shadow: var(--rafenely-card-shadow);
+}
+
+.rf-vibe-swatch-sidebar {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    padding: 8px 6px;
+    background-color: var(--rf-bg-nav);
+    border-right: var(--rafenely-border-width) solid var(--rf-border-subtle);
+}
+
+.rf-vibe-swatch-nav-active {
+    display: block;
+    height: 11px;
+    width: 100%;
+    border-radius: var(--rafenely-control-radius);
+    background-color: var(--rf-accent-subtle);
+    border: 1px solid var(--rf-nav-active-border);
+    border-left: var(--rafenely-nav-active-bar-width) solid var(--rafenely-nav-active-bar-color);
+    box-shadow: var(--rafenely-nav-active-ring);
+}
+
+.rf-vibe-swatch-nav-line {
+    display: block;
+    height: 5px;
+    width: 76%;
+    border-radius: var(--rafenely-control-radius);
+    background-color: var(--rf-border-strong);
+    opacity: 0.4;
+}
+
+.rf-vibe-swatch-canvas {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+}
+
+.rf-vibe-swatch-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 100%;
+    height: 100%;
+    padding: 7px 8px;
+    border-radius: var(--rafenely-card-radius);
+    border: var(--rafenely-border-width) solid var(--rf-border-subtle);
+    background-color: var(--rf-bg-surface);
+    background-image: var(--rafenely-card-bg-gradient);
+    box-shadow: var(--rafenely-card-shadow);
+}
+
+.rf-vibe-swatch-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+
+.rf-vibe-swatch-line {
+    display: block;
+    height: 5px;
+    width: 62%;
+    border-radius: var(--rafenely-control-radius);
+    background-color: var(--rf-text-muted);
+    opacity: 0.55;
+}
+
+.rf-vibe-swatch-line--title {
+    height: 6px;
+    width: 50%;
+    background-color: var(--rf-text-primary);
+    opacity: 0.88;
+}
+
+.rf-vibe-swatch-badge {
+    display: block;
+    width: 20px;
+    height: 8px;
+    border-radius: var(--rafenely-badge-radius);
+    background-color: var(--rafenely-accent-secondary);
+    border: 1px solid var(--rafenely-badge-border);
+}
+
+.rf-vibe-swatch-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.rf-vibe-swatch-btn {
+    display: block;
+    width: 36px;
+    height: 12px;
+    border-radius: var(--rafenely-control-radius);
+    background-color: var(--rf-accent);
+    background-image: var(--rafenely-control-bg-gradient);
+    border: 1px solid var(--rafenely-control-active-border);
+    box-shadow: var(--rafenely-control-shadow);
+}
+
+.rf-vibe-swatch-chip {
+    display: block;
+    width: 22px;
+    height: 12px;
+    border-radius: var(--rafenely-control-radius);
+    background-color: var(--rf-bg-surface-elevated);
+    border: 1px solid var(--rafenely-accent-secondary);
 }
 
 .rf-vibe-card-top {
@@ -185,12 +338,16 @@
     display: inline-flex;
     align-items: center;
     padding: var(--rf-space-1) var(--rf-space-2);
-    border-radius: var(--rf-radius-full);
-    background-color: var(--rf-accent-subtle);
-    color: var(--rf-accent);
+    border-radius: var(--rafenely-badge-radius);
+    border: 1px solid var(--rafenely-badge-border);
+    background-color: var(--rafenely-badge-bg);
+    color: var(--rafenely-badge-color);
     font-size: var(--rf-text-xs);
     font-weight: 600;
+    letter-spacing: var(--rafenely-badge-letter-spacing);
+    text-transform: var(--rafenely-badge-text-transform);
     line-height: 1;
+    user-select: none;
 }
 
 .rf-option-row {
@@ -201,14 +358,17 @@
 
 .rf-choice-button {
     appearance: none;
-    border: var(--rf-control-border-width) solid var(--rf-border-subtle);
-    border-radius: var(--rf-radius-md);
+    border: var(--rafenely-border-width) solid var(--rf-border-subtle);
+    border-radius: var(--rafenely-control-radius);
     background-color: var(--rf-bg-canvas);
+    background-image: var(--rafenely-control-bg-gradient);
     color: var(--rf-text-secondary);
     padding: var(--rf-control-padding-y) var(--rf-control-padding-x);
     font-size: var(--rf-text-sm);
     font-weight: 500;
     cursor: pointer;
+    user-select: none;
+    box-shadow: var(--rafenely-control-shadow);
     transition: border-color var(--rf-transition-fast), background-color var(--rf-transition-fast), color var(--rf-transition-fast), transform var(--rf-transition-fast), box-shadow var(--rf-transition-fast);
 }
 
@@ -218,26 +378,32 @@
     color: var(--rf-text-primary);
 }
 
+.rf-choice-button:focus-visible {
+    outline: 2px solid var(--rafenely-accent-secondary);
+    outline-offset: 2px;
+}
+
 .rf-choice-button:active {
-    transform: translateY(var(--rf-tactile-press-y));
-    box-shadow: none;
+    transform: var(--rafenely-control-press-transform);
+    box-shadow: var(--rafenely-control-shadow-active);
 }
 
 .rf-choice-button--active {
-    border-color: var(--rf-accent);
+    border-color: var(--rafenely-control-active-border);
     background-color: var(--rf-accent);
+    background-image: var(--rafenely-control-bg-gradient);
     color: var(--rf-accent-contrast);
-    box-shadow: var(--rf-tactile-shadow);
+    box-shadow: var(--rafenely-control-shadow);
 }
 
 .rf-choice-button--active:hover {
-    border-color: var(--rf-accent-hover);
+    border-color: var(--rafenely-control-active-border);
     background-color: var(--rf-accent-hover);
     color: var(--rf-accent-contrast);
 }
 
 .rf-surface-overrides {
-    border-top: var(--rf-border-width) solid var(--rf-border-subtle);
+    border-top: var(--rafenely-border-width) solid var(--rf-border-subtle);
     padding-top: var(--rf-space-3);
 }
 
@@ -262,8 +428,8 @@
     flex-direction: column;
     gap: var(--rf-space-3);
     padding: var(--rf-space-3);
-    border-radius: var(--rf-radius-md);
-    border: var(--rf-border-width) solid var(--rf-border-subtle);
+    border-radius: var(--rafenely-card-radius);
+    border: var(--rafenely-border-width) solid var(--rf-border-subtle);
     background-color: var(--rf-bg-canvas);
 }
 
@@ -306,13 +472,13 @@
 .rf-select {
     width: 100%;
     padding: var(--rf-space-2) var(--rf-space-3);
-    border-radius: var(--rf-radius-sm);
-    border: var(--rf-control-border-width) solid var(--rf-border-strong);
+    border-radius: var(--rafenely-control-radius);
+    border: var(--rafenely-border-width) solid var(--rf-border-strong);
     background-color: var(--rf-bg-input);
     color: var(--rf-text-primary);
     font-size: var(--rf-text-sm);
     font-family: inherit;
-    transition: border-color var(--rf-transition-fast);
+    transition: border-color var(--rf-transition-fast), box-shadow var(--rf-transition-fast);
 }
 
 .rf-select:focus {
@@ -323,8 +489,8 @@
 .rf-surface-preview {
     margin: 0;
     padding: var(--rf-space-2) var(--rf-space-3);
-    border-radius: var(--rf-radius-sm);
-    border: var(--rf-border-width) solid var(--rf-border-subtle);
+    border-radius: var(--rafenely-control-radius);
+    border: var(--rafenely-border-width) solid var(--rf-border-subtle);
     background-color: var(--rf-bg-surface);
     color: var(--rf-text-primary);
     white-space: nowrap;
@@ -336,20 +502,23 @@
     display: flex;
     justify-content: flex-end;
     padding-top: var(--rf-space-2);
-    border-top: var(--rf-border-width) solid var(--rf-border-subtle);
+    border-top: var(--rafenely-border-width) solid var(--rf-border-subtle);
 }
 
 .rf-reset-button {
     appearance: none;
-    border: var(--rf-control-border-width) solid var(--rf-border-strong);
-    border-radius: var(--rf-radius-md);
+    border: var(--rafenely-border-width) solid var(--rf-border-strong);
+    border-radius: var(--rafenely-control-radius);
     background-color: transparent;
+    background-image: var(--rafenely-control-bg-gradient);
     color: var(--rf-text-secondary);
     padding: var(--rf-control-padding-y) var(--rf-control-padding-x);
     font-size: var(--rf-text-sm);
     font-weight: 500;
     cursor: pointer;
-    transition: border-color var(--rf-transition-fast), color var(--rf-transition-fast), background-color var(--rf-transition-fast), transform var(--rf-transition-fast);
+    user-select: none;
+    box-shadow: var(--rafenely-control-shadow);
+    transition: border-color var(--rf-transition-fast), color var(--rf-transition-fast), background-color var(--rf-transition-fast), transform var(--rf-transition-fast), box-shadow var(--rf-transition-fast);
 }
 
 .rf-reset-button:hover {
@@ -358,8 +527,14 @@
     color: var(--rf-error);
 }
 
+.rf-reset-button:focus-visible {
+    outline: 2px solid var(--rafenely-accent-secondary);
+    outline-offset: 2px;
+}
+
 .rf-reset-button:active {
-    transform: translateY(var(--rf-tactile-press-y));
+    transform: var(--rafenely-control-press-transform);
+    box-shadow: var(--rafenely-control-shadow-active);
 }
 
 .rf-settings-section-body {
@@ -369,7 +544,17 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .rf-settings-card,
+    .rf-theme-option,
+    .rf-vibe-card,
+    .rf-choice-button,
+    .rf-select,
+    .rf-reset-button {
+        transition: none;
+    }
+
     .rf-theme-option:active:not(:disabled),
+    .rf-vibe-card:hover,
     .rf-vibe-card:active,
     .rf-choice-button:active,
     .rf-reset-button:active {

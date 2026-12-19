@@ -9,6 +9,7 @@
 
 @{
     var state = AppearanceService.Current;
+    var currentTheme = state.Theme;
     var activeVibe = AppearanceService.ActiveVibePack;
     var activeScalePreset = AppearanceTypographyDefaults.MatchScalePreset(state.FontScale);
     var activeScalePercentage = $"{Math.Round(state.FontScale * 100):0}%";
@@ -61,6 +62,30 @@
                             data-vibe-option="@pack.Id"
                             aria-pressed="@(isSelected ? "true" : "false")"
                             @onclick="() => SelectVibePackAsync(pack.Id)">
+                        <div class="rf-vibe-swatch"
+                             data-vibe="@pack.CssAttributeValue"
+                             data-theme="@currentTheme"
+                             data-vibe-swatch="@pack.Id"
+                             aria-hidden="true">
+                            <span class="rf-vibe-swatch-sidebar">
+                                <span class="rf-vibe-swatch-nav-active"></span>
+                                <span class="rf-vibe-swatch-nav-line"></span>
+                                <span class="rf-vibe-swatch-nav-line"></span>
+                            </span>
+                            <span class="rf-vibe-swatch-canvas">
+                                <span class="rf-vibe-swatch-card">
+                                    <span class="rf-vibe-swatch-card-header">
+                                        <span class="rf-vibe-swatch-line rf-vibe-swatch-line--title"></span>
+                                        <span class="rf-vibe-swatch-badge"></span>
+                                    </span>
+                                    <span class="rf-vibe-swatch-line"></span>
+                                    <span class="rf-vibe-swatch-controls">
+                                        <span class="rf-vibe-swatch-btn"></span>
+                                        <span class="rf-vibe-swatch-chip"></span>
+                                    </span>
+                                </span>
+                            </span>
+                        </div>
                         <div class="rf-vibe-card-top">
                             <span class="rf-vibe-name">@pack.DisplayName</span>
                             @if (pack.EnableTactileMotion)

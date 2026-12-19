@@ -32,9 +32,19 @@ public static class BuiltInVibePacks
     public const string DirectId = "direct";
 
     /// <summary>
-    /// Identifier of the tactile playful Nintendo-inspired vibe pack (<c>"nintendo"</c>).
+    /// Identifier of the modern Nintendo Switch-inspired tactile vibe pack (<c>"nintendo"</c>).
     /// </summary>
     public const string NintendoId = "nintendo";
+
+    /// <summary>
+    /// Identifier of the ceramic luminous Wii / 3DS-inspired vibe pack (<c>"wii-3ds"</c>).
+    /// </summary>
+    public const string Wii3dsId = "wii-3ds";
+
+    /// <summary>
+    /// Identifier of the high-contrast NES / SNES / Game Boy cartridge vibe pack (<c>"retro"</c>).
+    /// </summary>
+    public const string RetroId = "retro";
 
     /// <summary>
     /// Default clean, sober, utilitarian vibe pack that preserves baseline styling for existing applications.
@@ -50,12 +60,13 @@ public static class BuiltInVibePacks
         SoundProfileId: null);
 
     /// <summary>
-    /// Playful, tactile, high-contrast vibe pack with cartridge radii, crisp borders, and solid press feedback.
+    /// Modern Switch-inspired vibe pack with dual Joy-Con red/cyan accents, luminous focus cursor, and springy tactile controls.
+    /// Preserves the <c>"nintendo"</c> identifier and CSS attribute for backwards compatibility.
     /// </summary>
     public static VibePackDefinition Nintendo { get; } = new(
         Id: NintendoId,
-        DisplayName: "Nintendo",
-        Description: "Estética lúdica y táctil con bordes nítidos, sombras sólidas y micro-respuesta al presionar.",
+        DisplayName: "Switch Moderno",
+        Description: "Mosaicos nítidos con doble acento Joy-Con rojo/cian, foco luminoso y respuesta elástica al presionar.",
         CssAttributeValue: NintendoId,
         SupportsDarkMode: true,
         SupportsLightMode: true,
@@ -63,7 +74,33 @@ public static class BuiltInVibePacks
         SoundProfileId: "nintendo-tactile");
 
     /// <summary>
+    /// Friendly ceramic Wii / 3DS-inspired vibe pack with micro-grid backdrop, luminous surfaces, and plump capsule buttons.
+    /// </summary>
+    public static VibePackDefinition Wii3ds { get; } = new(
+        Id: Wii3dsId,
+        DisplayName: "Wii / 3DS",
+        Description: "Superficies cerámicas luminosas, micro-trama limpia y botones cápsula con relieve amigable.",
+        CssAttributeValue: Wii3dsId,
+        SupportsDarkMode: true,
+        SupportsLightMode: true,
+        EnableTactileMotion: true,
+        SoundProfileId: "wii-3ds-chime");
+
+    /// <summary>
+    /// High-contrast NES / SNES / Game Boy cartridge vibe pack with crisp corners, bold borders, and zero-blur hard shadows.
+    /// </summary>
+    public static VibePackDefinition Retro { get; } = new(
+        Id: RetroId,
+        DisplayName: "Cartucho Retro",
+        Description: "Esquinas rectas, bordes gruesos de alto contraste, sombras duras desplazadas y respuesta mecánica.",
+        CssAttributeValue: RetroId,
+        SupportsDarkMode: true,
+        SupportsLightMode: true,
+        EnableTactileMotion: true,
+        SoundProfileId: "retro-chip");
+
+    /// <summary>
     /// Gets the ordered list of built-in vibe packs.
     /// </summary>
-    public static IReadOnlyList<VibePackDefinition> All { get; } = [Direct, Nintendo];
+    public static IReadOnlyList<VibePackDefinition> All { get; } = [Direct, Nintendo, Wii3ds, Retro];
 }

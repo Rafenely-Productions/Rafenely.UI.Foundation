@@ -176,4 +176,38 @@ public sealed class RafenelyMainLayoutTests : BunitContext
             Assert.Equal("compact-rail", cut.Find(".rf-nav").GetAttribute("data-nav-mode"));
         });
     }
+
+    [Theory]
+    [InlineData(BuiltInVibePacks.Wii3dsId, "wii-3ds")]
+    [InlineData(BuiltInVibePacks.RetroId, "retro")]
+    public async Task RafenelyMainLayout_ShouldUpdateDataVibeLive_ForWii3dsAndRetroPacks(
+        string packId,
+        string expectedDataVibe)
+    {
+        Services.AddRafenelyUI();
+        var appearance = Services.GetRequiredService<IRafenelyAppearanceService>();
+        var preferences = Services.GetRequiredService<IPreferencesStore>();
+
+        var cut = Render<RafenelyMainLayout>();
+        Assert.Equal("direct", cut.Find(".rf-shell").GetAttribute("data-vibe"));
+
+        await appearance.SetVibePackAsync(packId);
+
+        cut.WaitForAssertion(() =>
+        {
+            var shell = cut.Find(".rf-shell");
+            Assert.Equal(expectedDataVibe, shell.GetAttribute("data-vibe"));
+            Assert.Equal("dark", shell.GetAttribute("data-theme"));
+            Assert.Equal(packId, preferences.Get(AppearancePreferenceKeys.VibePack, string.Empty));
+        });
+
+        await appearance.SetThemeAsync(RafenelyUIOptions.LightTheme);
+
+        cut.WaitForAssertion(() =>
+        {
+            var shell = cut.Find(".rf-shell");
+            Assert.Equal(expectedDataVibe, shell.GetAttribute("data-vibe"));
+            Assert.Equal("light", shell.GetAttribute("data-theme"));
+        });
+    }
 }
