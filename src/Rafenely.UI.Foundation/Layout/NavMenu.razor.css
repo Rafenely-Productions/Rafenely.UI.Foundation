@@ -37,13 +37,14 @@
     display: flex;
     align-items: center;
     gap: var(--rf-space-3);
-    padding: var(--rf-space-3) var(--rf-space-3);
+    padding: var(--rf-nav-item-padding-y) var(--rf-nav-item-padding-x);
     border-radius: var(--rf-radius-md);
+    border: var(--rf-control-border-width) solid transparent;
     color: var(--rf-text-secondary);
     text-decoration: none;
     font-size: var(--rf-text-sm);
     font-weight: 500;
-    transition: background-color var(--rf-transition-fast), color var(--rf-transition-fast);
+    transition: background-color var(--rf-transition-fast), color var(--rf-transition-fast), border-color var(--rf-transition-fast), transform var(--rf-transition-fast), box-shadow var(--rf-transition-fast);
 }
 
 .rf-nav-item ::deep .rf-nav-link:hover {
@@ -54,7 +55,14 @@
 .rf-nav-item ::deep .rf-nav-link.active {
     background-color: var(--rf-accent-subtle);
     color: var(--rf-accent);
+    border-color: var(--rf-nav-active-border);
     font-weight: 600;
+    box-shadow: var(--rf-tactile-shadow);
+}
+
+.rf-nav-item ::deep .rf-nav-link:active {
+    transform: translateY(var(--rf-tactile-press-y));
+    box-shadow: none;
 }
 
 .rf-nav-icon {
@@ -64,6 +72,7 @@
     width: 1.25rem;
     font-size: var(--rf-text-base);
     line-height: 1;
+    flex-shrink: 0;
 }
 
 .rf-nav-label {
@@ -72,9 +81,87 @@
     text-overflow: ellipsis;
 }
 
-/* Mobile bottom navigation bar */
+/* Explicit layout mode: BottomBar */
+.rf-nav[data-nav-mode="bottom-bar"] {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: calc(var(--rf-bottom-nav-height) + env(safe-area-inset-bottom, 0px));
+    padding: var(--rf-space-1) var(--rf-space-2) calc(var(--rf-space-1) + env(safe-area-inset-bottom, 0px));
+    flex-direction: row;
+    align-items: center;
+    border-top: var(--rf-border-width) solid var(--rf-border-subtle);
+    box-shadow: var(--rf-shadow-md);
+    z-index: var(--rf-z-nav);
+    gap: 0;
+}
+
+.rf-nav[data-nav-mode="bottom-bar"] .rf-nav-header {
+    display: none;
+}
+
+.rf-nav[data-nav-mode="bottom-bar"] .rf-nav-list {
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+    width: 100%;
+    gap: var(--rf-space-1);
+}
+
+.rf-nav[data-nav-mode="bottom-bar"] .rf-nav-item {
+    flex: 1;
+    min-width: 0;
+}
+
+.rf-nav[data-nav-mode="bottom-bar"] .rf-nav-item ::deep .rf-nav-link {
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--rf-space-1);
+    padding: var(--rf-space-2) var(--rf-space-1);
+    font-size: var(--rf-text-xs);
+    text-align: center;
+}
+
+/* Explicit layout mode: CompactRail */
+.rf-nav[data-nav-mode="compact-rail"] {
+    padding: var(--rf-space-2) var(--rf-space-1);
+    align-items: center;
+    gap: var(--rf-space-2);
+    overflow-y: auto;
+}
+
+.rf-nav[data-nav-mode="compact-rail"] .rf-nav-header {
+    display: none;
+}
+
+.rf-nav[data-nav-mode="compact-rail"] .rf-nav-list {
+    width: 100%;
+    align-items: center;
+    gap: var(--rf-space-1);
+}
+
+.rf-nav[data-nav-mode="compact-rail"] .rf-nav-item {
+    width: 100%;
+}
+
+.rf-nav[data-nav-mode="compact-rail"] .rf-nav-item ::deep .rf-nav-link {
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--rf-space-1);
+    padding: var(--rf-space-2) var(--rf-space-1);
+    text-align: center;
+    font-size: var(--rf-text-xs);
+}
+
+.rf-nav[data-nav-mode="compact-rail"] .rf-nav-label {
+    max-width: 100%;
+    font-size: 0.6875rem;
+}
+
+/* Auto mode: Mobile portrait -> bottom navigation bar */
 @media (max-width: 767px) {
-    .rf-nav {
+    .rf-nav[data-nav-mode="auto"] {
         position: fixed;
         bottom: 0;
         left: 0;
@@ -83,17 +170,17 @@
         padding: var(--rf-space-1) var(--rf-space-2) calc(var(--rf-space-1) + env(safe-area-inset-bottom, 0px));
         flex-direction: row;
         align-items: center;
-        border-top: 1px solid var(--rf-border-subtle);
+        border-top: var(--rf-border-width) solid var(--rf-border-subtle);
         box-shadow: var(--rf-shadow-md);
         z-index: var(--rf-z-nav);
         gap: 0;
     }
 
-    .rf-nav-header {
+    .rf-nav[data-nav-mode="auto"] .rf-nav-header {
         display: none;
     }
 
-    .rf-nav-list {
+    .rf-nav[data-nav-mode="auto"] .rf-nav-list {
         flex-direction: row;
         justify-content: space-around;
         align-items: center;
@@ -101,17 +188,72 @@
         gap: var(--rf-space-1);
     }
 
-    .rf-nav-item {
+    .rf-nav[data-nav-mode="auto"] .rf-nav-item {
         flex: 1;
         min-width: 0;
     }
 
-    .rf-nav-item ::deep .rf-nav-link {
+    .rf-nav[data-nav-mode="auto"] .rf-nav-item ::deep .rf-nav-link {
         flex-direction: column;
         justify-content: center;
         gap: var(--rf-space-1);
         padding: var(--rf-space-2) var(--rf-space-1);
         font-size: var(--rf-text-xs);
         text-align: center;
+    }
+}
+
+/* Auto mode: Mobile / handheld landscape with low height -> left compact rail */
+@media (orientation: landscape) and (max-height: 540px) and (max-width: 1024px) {
+    .rf-nav[data-nav-mode="auto"] {
+        position: static;
+        bottom: auto;
+        left: auto;
+        right: auto;
+        height: 100%;
+        padding: var(--rf-space-2) var(--rf-space-1);
+        flex-direction: column;
+        align-items: center;
+        border-top: none;
+        box-shadow: none;
+        gap: var(--rf-space-2);
+        overflow-y: auto;
+    }
+
+    .rf-nav[data-nav-mode="auto"] .rf-nav-header {
+        display: none;
+    }
+
+    .rf-nav[data-nav-mode="auto"] .rf-nav-list {
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+        width: 100%;
+        gap: var(--rf-space-1);
+    }
+
+    .rf-nav[data-nav-mode="auto"] .rf-nav-item {
+        flex: none;
+        width: 100%;
+    }
+
+    .rf-nav[data-nav-mode="auto"] .rf-nav-item ::deep .rf-nav-link {
+        flex-direction: column;
+        justify-content: center;
+        gap: var(--rf-space-1);
+        padding: var(--rf-space-2) var(--rf-space-1);
+        text-align: center;
+        font-size: var(--rf-text-xs);
+    }
+
+    .rf-nav[data-nav-mode="auto"] .rf-nav-label {
+        max-width: 100%;
+        font-size: 0.6875rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rf-nav-item ::deep .rf-nav-link:active {
+        transform: none;
     }
 }

@@ -1,7 +1,9 @@
 @inject NavigationRegistry NavigationRegistry
 @inject RafenelyUIOptions Options
 
-<nav class="rf-nav" aria-label="Primary navigation">
+<nav class="rf-nav"
+     aria-label="Primary navigation"
+     data-nav-mode="@EffectiveLayoutMode.ToCssAttributeValue()">
     <div class="rf-nav-header">
         <span class="rf-nav-brand">@ResolvedTitle</span>
     </div>
@@ -14,7 +16,11 @@
                 : NavLinkMatch.Prefix;
 
             <li class="rf-nav-item" @key="item.Href">
-                <NavLink class="rf-nav-link" href="@item.Href" Match="matchMode">
+                <NavLink class="rf-nav-link"
+                         href="@item.Href"
+                         Match="matchMode"
+                         title="@item.Title"
+                         aria-label="@item.Title">
                     @if (!string.IsNullOrWhiteSpace(item.Icon))
                     {
                         <span class="rf-nav-icon" aria-hidden="true">@item.Icon</span>
@@ -34,6 +40,15 @@
     [Parameter]
     public string? AppTitle { get; set; }
 
+    /// <summary>
+    /// Optional navigation layout mode override. Defaults to <see cref="NavigationLayoutMode.Auto"/>.
+    /// </summary>
+    [Parameter]
+    public NavigationLayoutMode? LayoutMode { get; set; }
+
     private string ResolvedTitle =>
         string.IsNullOrWhiteSpace(AppTitle) ? Options.AppTitle : AppTitle;
+
+    private NavigationLayoutMode EffectiveLayoutMode =>
+        LayoutMode ?? NavigationLayoutMode.Auto;
 }

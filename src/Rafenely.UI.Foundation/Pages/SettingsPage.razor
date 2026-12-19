@@ -1,36 +1,249 @@
 @page "/settings"
+@implements IDisposable
 
-@inject IPreferencesStore PreferencesStore
+@using System.Globalization
+
+@inject IRafenelyAppearanceService AppearanceService
+@inject IVibePackRegistry VibePackRegistry
 @inject IEnumerable<ISettingSection> SettingSections
-@inject IServiceProvider ServiceProvider
 
-<div class="rf-settings-page">
+@{
+    var state = AppearanceService.Current;
+    var activeVibe = AppearanceService.ActiveVibePack;
+    var activeScalePreset = AppearanceTypographyDefaults.MatchScalePreset(state.FontScale);
+    var activeScalePercentage = $"{Math.Round(state.FontScale * 100):0}%";
+}
+
+<div class="rf-settings-page" style="@AppearanceService.GetInlineCssVariables()">
     <header class="rf-settings-header">
-        <h1 class="rf-settings-title">Settings</h1>
-        <p class="rf-settings-subtitle">Manage appearance and application preferences.</p>
+        <h1 class="rf-settings-title">Configuración</h1>
+        <p class="rf-settings-subtitle">Personaliza la apariencia, tipografía, orientación y preferencias de la aplicación.</p>
     </header>
 
+    @* Block 1: Tema y Vibe Pack *@
     <section class="rf-settings-card" aria-labelledby="rf-theme-heading">
         <div class="rf-settings-card-header">
-            <h2 id="rf-theme-heading" class="rf-settings-section-title">Appearance</h2>
-            <p class="rf-settings-section-description">Choose how the interface looks across this device.</p>
+            <h2 id="rf-theme-heading" class="rf-settings-section-title">Tema y Vibe Pack</h2>
+            <p class="rf-settings-section-description">Elige el modo de color y la personalidad visual de la interfaz.</p>
         </div>
 
-        <div class="rf-theme-switcher" role="group" aria-label="Theme selection">
-            <button type="button"
-                    class="rf-theme-option @(IsDarkTheme ? "rf-theme-option--active" : string.Empty)"
-                    data-theme-option="dark"
-                    aria-pressed="@(IsDarkTheme ? "true" : "false")"
-                    @onclick="() => SelectThemeAsync(RafenelyUIOptions.DarkTheme)">
-                Dark
-            </button>
+        <div class="rf-control-group">
+            <span class="rf-control-label">Tema</span>
+            <div class="rf-theme-switcher" role="group" aria-label="Selección de tema">
+                <button type="button"
+                        class="rf-theme-option @(IsDarkTheme ? "rf-theme-option--active" : string.Empty)"
+                        data-theme-option="dark"
+                        aria-pressed="@(IsDarkTheme ? "true" : "false")"
+                        disabled="@(!activeVibe.SupportsDarkMode)"
+                        @onclick="() => SelectThemeAsync(RafenelyUIOptions.DarkTheme)">
+                    Oscuro
+                </button>
 
+                <button type="button"
+                        class="rf-theme-option @(IsLightTheme ? "rf-theme-option--active" : string.Empty)"
+                        data-theme-option="light"
+                        aria-pressed="@(IsLightTheme ? "true" : "false")"
+                        disabled="@(!activeVibe.SupportsLightMode)"
+                        @onclick="() => SelectThemeAsync(RafenelyUIOptions.LightTheme)">
+                    Claro
+                </button>
+            </div>
+        </div>
+
+        <div class="rf-control-group">
+            <span class="rf-control-label">Vibe Pack</span>
+            <div class="rf-vibe-grid" role="group" aria-label="Selección de Vibe Pack">
+                @foreach (var pack in VibePackRegistry.Packs)
+                {
+                    var isSelected = string.Equals(state.VibePackId, pack.Id, StringComparison.OrdinalIgnoreCase);
+                    <button type="button"
+                            class="rf-vibe-card @(isSelected ? "rf-vibe-card--active" : string.Empty)"
+                            data-vibe-option="@pack.Id"
+                            aria-pressed="@(isSelected ? "true" : "false")"
+                            @onclick="() => SelectVibePackAsync(pack.Id)">
+                        <div class="rf-vibe-card-top">
+                            <span class="rf-vibe-name">@pack.DisplayName</span>
+                            @if (pack.EnableTactileMotion)
+                            {
+                                <span class="rf-badge">Táctil</span>
+                            }
+                        </div>
+                        @if (!string.IsNullOrWhiteSpace(pack.Description))
+                        {
+                            <span class="rf-vibe-description">@pack.Description</span>
+                        }
+                    </button>
+                }
+            </div>
+        </div>
+    </section>
+
+    @* Block 2: Tipografía y Escala *@
+    <section class="rf-settings-card" aria-labelledby="rf-typography-heading">
+        <div class="rf-settings-card-header">
+            <div class="rf-section-title-row">
+                <h2 id="rf-typography-heading" class="rf-settings-section-title">Tipografía y Escala</h2>
+                <span class="rf-badge" data-current-scale="@activeScalePercentage">@activeScalePercentage</span>
+            </div>
+            <p class="rf-settings-section-description">Ajusta la fuente y el tamaño global o personaliza cada superficie por separado.</p>
+        </div>
+
+        <div class="rf-control-group">
+            <span class="rf-control-label">Familia global</span>
+            <div class="rf-option-row" role="group" aria-label="Familia tipográfica global">
+                @foreach (var family in FontFamilyOptions)
+                {
+                    var key = AppearanceTypographyDefaults.ToKey(family.Preset);
+                    var isActive = state.FontFamily == family.Preset;
+                    <button type="button"
+                            class="rf-choice-button @(isActive ? "rf-choice-button--active" : string.Empty)"
+                            data-font-family-option="@key"
+                            aria-pressed="@(isActive ? "true" : "false")"
+                            @onclick="() => SelectGlobalFontFamilyAsync(family.Preset)">
+                        @family.Label
+                    </button>
+                }
+            </div>
+        </div>
+
+        <div class="rf-control-group">
+            <span class="rf-control-label">Escala global</span>
+            <div class="rf-option-row" role="group" aria-label="Escala tipográfica global">
+                @foreach (var scaleOption in FontScaleOptions)
+                {
+                    var key = AppearanceTypographyDefaults.ToKey(scaleOption.Preset);
+                    var isActive = activeScalePreset == scaleOption.Preset;
+                    <button type="button"
+                            class="rf-choice-button @(isActive ? "rf-choice-button--active" : string.Empty)"
+                            data-font-scale-option="@key"
+                            aria-pressed="@(isActive ? "true" : "false")"
+                            @onclick="() => SelectGlobalFontScaleAsync(scaleOption.Preset)">
+                        @scaleOption.Label
+                    </button>
+                }
+            </div>
+        </div>
+
+        <details class="rf-surface-overrides" open="@HasAnySurfaceOverride">
+            <summary class="rf-surface-overrides-summary">
+                Personalizar por sección (Interfaz, Lectura / Notas y Terminal / Código)
+            </summary>
+
+            <div class="rf-surface-list">
+                @foreach (var surfaceDef in SurfaceDefinitions)
+                {
+                    var surfaceOverride = state.GetSurfaceOverride(surfaceDef.Surface);
+                    var selectedFamilyValue = surfaceOverride.FontFamily.HasValue
+                        ? AppearanceTypographyDefaults.ToKey(surfaceOverride.FontFamily.Value)
+                        : string.Empty;
+                    var selectedScaleValue = surfaceOverride.FontScale.HasValue
+                        ? surfaceOverride.FontScale.Value.ToString("0.00", CultureInfo.InvariantCulture)
+                        : string.Empty;
+                    var hasCustomScale = surfaceOverride.FontScale.HasValue &&
+                        AppearanceTypographyDefaults.MatchScalePreset(surfaceOverride.FontScale.Value) is null;
+
+                    <div class="rf-surface-item" data-surface-section="@surfaceDef.Key">
+                        <div class="rf-surface-item-header">
+                            <span class="rf-surface-item-title">@surfaceDef.Title</span>
+                            <span class="rf-surface-item-hint">@surfaceDef.Subtitle</span>
+                        </div>
+
+                        <div class="rf-surface-controls">
+                            <label class="rf-field">
+                                <span class="rf-field-label">Fuente</span>
+                                <select class="rf-select"
+                                        data-surface-font="@surfaceDef.Key"
+                                        value="@selectedFamilyValue"
+                                        @onchange="e => OnSurfaceFontChangedAsync(surfaceDef.Surface, e)">
+                                    <option value="">Heredar global</option>
+                                    @foreach (var family in FontFamilyOptions)
+                                    {
+                                        <option value="@AppearanceTypographyDefaults.ToKey(family.Preset)">@family.Label</option>
+                                    }
+                                </select>
+                            </label>
+
+                            <label class="rf-field">
+                                <span class="rf-field-label">Escala</span>
+                                <select class="rf-select"
+                                        data-surface-scale="@surfaceDef.Key"
+                                        value="@selectedScaleValue"
+                                        @onchange="e => OnSurfaceScaleChangedAsync(surfaceDef.Surface, e)">
+                                    <option value="">Heredar global</option>
+                                    @foreach (var scaleOption in FontScaleOptions)
+                                    {
+                                        var scaleValue = AppearanceTypographyDefaults.ToScale(scaleOption.Preset)
+                                            .ToString("0.00", CultureInfo.InvariantCulture);
+                                        <option value="@scaleValue">@scaleOption.Label</option>
+                                    }
+                                    @if (hasCustomScale && surfaceOverride.FontScale.HasValue)
+                                    {
+                                        <option value="@selectedScaleValue">
+                                            @($"Personalizada ({Math.Round(surfaceOverride.FontScale.Value * 100):0}%)")
+                                        </option>
+                                    }
+                                </select>
+                            </label>
+                        </div>
+
+                        <p class="rf-surface-preview @surfaceDef.CssClass" data-surface-preview="@surfaceDef.Key">
+                            @surfaceDef.PreviewText
+                        </p>
+                    </div>
+                }
+            </div>
+        </details>
+    </section>
+
+    @* Block 3: Disposición y Densidad *@
+    <section class="rf-settings-card" aria-labelledby="rf-layout-heading">
+        <div class="rf-settings-card-header">
+            <h2 id="rf-layout-heading" class="rf-settings-section-title">Disposición y Densidad</h2>
+            <p class="rf-settings-section-description">Controla cómo se adapta la navegación en vertical/horizontal y el espaciado general.</p>
+        </div>
+
+        <div class="rf-control-group">
+            <span class="rf-control-label">Modo de navegación</span>
+            <div class="rf-option-row" role="group" aria-label="Modo de navegación">
+                @foreach (var navOption in NavigationModeOptions)
+                {
+                    var key = navOption.Mode.ToCssAttributeValue();
+                    var isActive = state.NavigationLayoutMode == navOption.Mode;
+                    <button type="button"
+                            class="rf-choice-button @(isActive ? "rf-choice-button--active" : string.Empty)"
+                            data-nav-mode-option="@key"
+                            aria-pressed="@(isActive ? "true" : "false")"
+                            @onclick="() => SelectNavigationModeAsync(navOption.Mode)">
+                        @navOption.Label
+                    </button>
+                }
+            </div>
+        </div>
+
+        <div class="rf-control-group">
+            <span class="rf-control-label">Densidad</span>
+            <div class="rf-option-row" role="group" aria-label="Densidad de interfaz">
+                @foreach (var densityOption in DensityOptions)
+                {
+                    var key = densityOption.Density.ToCssAttributeValue();
+                    var isActive = state.Density == densityOption.Density;
+                    <button type="button"
+                            class="rf-choice-button @(isActive ? "rf-choice-button--active" : string.Empty)"
+                            data-density-option="@key"
+                            aria-pressed="@(isActive ? "true" : "false")"
+                            @onclick="() => SelectDensityAsync(densityOption.Density)">
+                        @densityOption.Label
+                    </button>
+                }
+            </div>
+        </div>
+
+        <div class="rf-card-footer">
             <button type="button"
-                    class="rf-theme-option @(IsLightTheme ? "rf-theme-option--active" : string.Empty)"
-                    data-theme-option="light"
-                    aria-pressed="@(IsLightTheme ? "true" : "false")"
-                    @onclick="() => SelectThemeAsync(RafenelyUIOptions.LightTheme)">
-                Light
+                    class="rf-reset-button"
+                    data-action="reset-appearance"
+                    @onclick="ResetAppearanceAsync">
+                Restablecer apariencia
             </button>
         </div>
     </section>
@@ -57,7 +270,62 @@
 </div>
 
 @code {
-    private string _currentTheme = RafenelyUIOptions.DarkTheme;
+    private static readonly (FontFamilyPreset Preset, string Label)[] FontFamilyOptions =
+    [
+        (FontFamilyPreset.System, "Sistema"),
+        (FontFamilyPreset.Humanist, "Humanista"),
+        (FontFamilyPreset.Editorial, "Editorial"),
+        (FontFamilyPreset.Mono, "Monoespaciada")
+    ];
+
+    private static readonly (FontScalePreset Preset, string Label)[] FontScaleOptions =
+    [
+        (FontScalePreset.Compact, "Compacta (90%)"),
+        (FontScalePreset.Normal, "Normal (100%)"),
+        (FontScalePreset.Large, "Grande (115%)"),
+        (FontScalePreset.ExtraLarge, "Extra grande (125%)")
+    ];
+
+    private static readonly (NavigationLayoutMode Mode, string Label)[] NavigationModeOptions =
+    [
+        (NavigationLayoutMode.Auto, "Auto"),
+        (NavigationLayoutMode.Sidebar, "Barra lateral"),
+        (NavigationLayoutMode.BottomBar, "Barra inferior"),
+        (NavigationLayoutMode.CompactRail, "Riel compacto")
+    ];
+
+    private static readonly (UiDensity Density, string Label)[] DensityOptions =
+    [
+        (UiDensity.Comfortable, "Cómoda"),
+        (UiDensity.Compact, "Compacta")
+    ];
+
+    private static readonly SurfaceDefinition[] SurfaceDefinitions =
+    [
+        new(
+            AppearanceSurface.Ui,
+            "ui",
+            "Interfaz",
+            "Menús, botones y formularios",
+            "rafenely-surface-ui",
+            "Controles nítidos, botones accesibles y navegación clara."),
+        new(
+            AppearanceSurface.Reading,
+            "reading",
+            "Lectura / Notas",
+            "Documentos, notas y texto largo",
+            "rafenely-surface-reading",
+            "La lectura cómoda reduce la fatiga visual en notas extensas."),
+        new(
+            AppearanceSurface.Terminal,
+            "terminal",
+            "Terminal / Código",
+            "Logs, diffs y salidas técnicas",
+            "rafenely-surface-terminal",
+            "$ dotnet test --configuration Release  # 0 warnings")
+    ];
+
+    private bool _disposed;
 
     /// <summary>
     /// Optional cascading callback invoked when the user switches the active theme.
@@ -66,10 +334,15 @@
     public EventCallback<string> OnThemeChanged { get; set; }
 
     private bool IsDarkTheme =>
-        string.Equals(_currentTheme, RafenelyUIOptions.DarkTheme, StringComparison.OrdinalIgnoreCase);
+        string.Equals(AppearanceService.Current.Theme, RafenelyUIOptions.DarkTheme, StringComparison.OrdinalIgnoreCase);
 
     private bool IsLightTheme =>
-        string.Equals(_currentTheme, RafenelyUIOptions.LightTheme, StringComparison.OrdinalIgnoreCase);
+        string.Equals(AppearanceService.Current.Theme, RafenelyUIOptions.LightTheme, StringComparison.OrdinalIgnoreCase);
+
+    private bool HasAnySurfaceOverride =>
+        AppearanceService.Current.UiTypography.HasOverrides ||
+        AppearanceService.Current.ReadingTypography.HasOverrides ||
+        AppearanceService.Current.TerminalTypography.HasOverrides;
 
     private IEnumerable<ISettingSection> OrderedSections =>
         SettingSections
@@ -79,26 +352,116 @@
     /// <inheritdoc />
     protected override void OnInitialized()
     {
-        var defaultTheme = (ServiceProvider.GetService(typeof(RafenelyUIOptions)) as RafenelyUIOptions)?.DefaultTheme
-            ?? RafenelyUIOptions.DarkTheme;
-
-        var persistedTheme = PreferencesStore.Get(
-            RafenelyUIOptions.ThemePreferenceKey,
-            defaultTheme);
-
-        _currentTheme = RafenelyUIOptions.NormalizeTheme(persistedTheme, defaultTheme);
+        AppearanceService.Changed += HandleAppearanceChanged;
     }
 
     private async Task SelectThemeAsync(string theme)
     {
-        var normalized = RafenelyUIOptions.NormalizeTheme(theme);
-        _currentTheme = normalized;
-
-        PreferencesStore.Set(RafenelyUIOptions.ThemePreferenceKey, normalized);
+        await AppearanceService.SetThemeAsync(theme);
 
         if (OnThemeChanged.HasDelegate)
         {
-            await OnThemeChanged.InvokeAsync(normalized);
+            await OnThemeChanged.InvokeAsync(AppearanceService.Current.Theme);
         }
     }
+
+    private async Task SelectVibePackAsync(string vibePackId)
+    {
+        var previousTheme = AppearanceService.Current.Theme;
+        await AppearanceService.SetVibePackAsync(vibePackId);
+
+        if (OnThemeChanged.HasDelegate &&
+            !string.Equals(previousTheme, AppearanceService.Current.Theme, StringComparison.Ordinal))
+        {
+            await OnThemeChanged.InvokeAsync(AppearanceService.Current.Theme);
+        }
+    }
+
+    private Task SelectGlobalFontFamilyAsync(FontFamilyPreset preset) =>
+        AppearanceService.SetFontFamilyAsync(preset);
+
+    private Task SelectGlobalFontScaleAsync(FontScalePreset preset) =>
+        AppearanceService.SetFontScalePresetAsync(preset);
+
+    private Task OnSurfaceFontChangedAsync(AppearanceSurface surface, ChangeEventArgs args)
+    {
+        var raw = args.Value?.ToString();
+        FontFamilyPreset? family = string.IsNullOrWhiteSpace(raw)
+            ? null
+            : raw.Trim().ToLowerInvariant() switch
+            {
+                "system" => FontFamilyPreset.System,
+                "humanist" => FontFamilyPreset.Humanist,
+                "editorial" => FontFamilyPreset.Editorial,
+                "mono" => FontFamilyPreset.Mono,
+                _ => null
+            };
+
+        var currentOverride = AppearanceService.Current.GetSurfaceOverride(surface);
+        return AppearanceService.SetSurfaceTypographyAsync(
+            surface,
+            currentOverride with { FontFamily = family });
+    }
+
+    private Task OnSurfaceScaleChangedAsync(AppearanceSurface surface, ChangeEventArgs args)
+    {
+        var raw = args.Value?.ToString();
+        double? scale = null;
+
+        if (!string.IsNullOrWhiteSpace(raw) &&
+            double.TryParse(raw.Trim(), NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var parsed) &&
+            double.IsFinite(parsed) &&
+            parsed > 0)
+        {
+            scale = AppearanceTypographyDefaults.ClampScale(parsed);
+        }
+
+        var currentOverride = AppearanceService.Current.GetSurfaceOverride(surface);
+        return AppearanceService.SetSurfaceTypographyAsync(
+            surface,
+            currentOverride with { FontScale = scale });
+    }
+
+    private Task SelectNavigationModeAsync(NavigationLayoutMode mode) =>
+        AppearanceService.SetNavigationLayoutModeAsync(mode);
+
+    private Task SelectDensityAsync(UiDensity density) =>
+        AppearanceService.SetDensityAsync(density);
+
+    private async Task ResetAppearanceAsync()
+    {
+        var previousTheme = AppearanceService.Current.Theme;
+        await AppearanceService.ResetToDefaultsAsync();
+
+        if (OnThemeChanged.HasDelegate &&
+            !string.Equals(previousTheme, AppearanceService.Current.Theme, StringComparison.Ordinal))
+        {
+            await OnThemeChanged.InvokeAsync(AppearanceService.Current.Theme);
+        }
+    }
+
+    private void HandleAppearanceChanged()
+    {
+        if (_disposed)
+        {
+            return;
+        }
+
+        _ = InvokeAsync(StateHasChanged);
+    }
+
+    /// <inheritdoc />
+    public void Dispose()
+    {
+        _disposed = true;
+        AppearanceService.Changed -= HandleAppearanceChanged;
+    }
+
+    private sealed record SurfaceDefinition(
+        AppearanceSurface Surface,
+        string Key,
+        string Title,
+        string Subtitle,
+        string CssClass,
+        string PreviewText);
 }
