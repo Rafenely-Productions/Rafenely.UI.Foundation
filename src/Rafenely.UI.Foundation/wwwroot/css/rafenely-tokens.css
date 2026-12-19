@@ -2,7 +2,11 @@
    Rafenely.UI.Foundation — Design Tokens
    Dark mode is the default theme (:root and [data-theme="dark"]).
    Light mode is activated via [data-theme="light"].
-   Vibe packs are activated via [data-vibe="direct"] (default) and [data-vibe="nintendo"].
+   Built-in Vibe Packs:
+     - [data-vibe="direct"]   (Default: clean, sober, utilitarian)
+     - [data-vibe="nintendo"] (Switch Moderno: dual Joy-Con accents & spring tactile)
+     - [data-vibe="wii-3ds"]  (Wii / 3DS: ceramic luminous & plump capsules)
+     - [data-vibe="retro"]    (Cartucho Retro: sharp high-contrast & hard offset shadows)
    Compact spacing density is activated via [data-density="compact"].
    ========================================================================== */
 
@@ -34,6 +38,10 @@
     --rf-accent-hover: #6366f1;
     --rf-accent-subtle: rgba(129, 140, 248, 0.14);
     --rf-accent-contrast: #ffffff;
+    --rafenely-accent: #818cf8;
+    --rafenely-accent-secondary: #38bdf8;
+    --rafenely-accent-secondary-subtle: rgba(56, 189, 248, 0.12);
+    --rafenely-accent-secondary-border: rgba(56, 189, 248, 0.3);
 
     /* Semantic feedback tones */
     --rf-info: #38bdf8;
@@ -111,7 +119,36 @@
     --rf-bottom-nav-height: 64px;
     --rf-content-max-width: 960px;
 
-    /* Density & tactile chrome tokens */
+    /* Semantic Vibe Pack tokens (Direct baseline) */
+    --rafenely-canvas-pattern: none;
+    --rafenely-canvas-pattern-size: auto;
+    --rafenely-card-radius: 0.875rem;
+    --rafenely-control-radius: 0.625rem;
+    --rafenely-border-width: 1px;
+    --rafenely-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --rafenely-card-hover-shadow: 0 4px 12px rgba(0, 0, 0, 0.38);
+    --rafenely-card-active-shadow: 0 0 0 1px #818cf8;
+    --rafenely-card-hover-transform: none;
+    --rafenely-card-bg-gradient: none;
+    --rafenely-control-shadow: none;
+    --rafenely-control-shadow-active: none;
+    --rafenely-control-press-transform: none;
+    --rafenely-control-bg-gradient: none;
+    --rafenely-control-active-border: #818cf8;
+    --rafenely-sidebar-shadow: none;
+    --rafenely-nav-active-ring: none;
+    --rafenely-nav-active-ring-peak: none;
+    --rafenely-nav-active-bar-width: 0px;
+    --rafenely-nav-active-bar-color: transparent;
+    --rafenely-nav-active-animation: none;
+    --rafenely-badge-radius: 9999px;
+    --rafenely-badge-bg: rgba(129, 140, 248, 0.14);
+    --rafenely-badge-color: #818cf8;
+    --rafenely-badge-border: transparent;
+    --rafenely-badge-letter-spacing: 0.01em;
+    --rafenely-badge-text-transform: none;
+
+    /* Density & legacy tactile chrome tokens */
     --rf-border-width: 1px;
     --rf-control-border-width: 1px;
     --rf-nav-active-border: transparent;
@@ -162,6 +199,10 @@
     --rf-accent-hover: #4338ca;
     --rf-accent-subtle: rgba(79, 70, 229, 0.1);
     --rf-accent-contrast: #ffffff;
+    --rafenely-accent: #4f46e5;
+    --rafenely-accent-secondary: #0284c7;
+    --rafenely-accent-secondary-subtle: rgba(2, 132, 199, 0.1);
+    --rafenely-accent-secondary-border: rgba(2, 132, 199, 0.28);
 
     /* Semantic feedback tones */
     --rf-info: #0284c7;
@@ -180,48 +221,244 @@
     --rf-error-bg: rgba(220, 38, 38, 0.1);
     --rf-error-border: rgba(220, 38, 38, 0.32);
 
+    /* Radii */
+    --rf-radius-sm: 0.375rem;
+    --rf-radius-md: 0.625rem;
+    --rf-radius-lg: 0.875rem;
+    --rf-radius-xl: 1.25rem;
+
     /* Elevation */
     --rf-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
     --rf-shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
     --rf-shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.12);
-}
 
-/* ==========================================================================
-   Vibe Pack: Direct ("direct") — Clean, sober, utilitarian default
-   ========================================================================== */
+    /* Semantic Vibe Pack tokens (Direct light baseline) */
+    --rafenely-canvas-pattern: none;
+    --rafenely-canvas-pattern-size: auto;
+    --rafenely-card-radius: 0.875rem;
+    --rafenely-control-radius: 0.625rem;
+    --rafenely-border-width: 1px;
+    --rafenely-card-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+    --rafenely-card-hover-shadow: 0 4px 12px rgba(15, 23, 42, 0.09);
+    --rafenely-card-active-shadow: 0 0 0 1px #4f46e5;
+    --rafenely-card-hover-transform: none;
+    --rafenely-card-bg-gradient: none;
+    --rafenely-control-shadow: none;
+    --rafenely-control-shadow-active: none;
+    --rafenely-control-press-transform: none;
+    --rafenely-control-bg-gradient: none;
+    --rafenely-control-active-border: #4f46e5;
+    --rafenely-sidebar-shadow: none;
+    --rafenely-nav-active-ring: none;
+    --rafenely-nav-active-ring-peak: none;
+    --rafenely-nav-active-bar-width: 0px;
+    --rafenely-nav-active-bar-color: transparent;
+    --rafenely-nav-active-animation: none;
+    --rafenely-badge-radius: 9999px;
+    --rafenely-badge-bg: rgba(79, 70, 229, 0.1);
+    --rafenely-badge-color: #4f46e5;
+    --rafenely-badge-border: transparent;
+    --rafenely-badge-letter-spacing: 0.01em;
+    --rafenely-badge-text-transform: none;
 
-[data-vibe="direct"] {
+    /* Legacy chrome tokens */
     --rf-border-width: 1px;
     --rf-control-border-width: 1px;
     --rf-nav-active-border: transparent;
     --rf-tactile-press-y: 0px;
     --rf-tactile-shadow: none;
+
+    /* Motion */
+    --rf-transition-fast: 140ms ease;
+    --rf-transition-normal: 220ms ease;
 }
 
 /* ==========================================================================
-   Vibe Pack: Nintendo ("nintendo") — Playful, tactile, crisp high-contrast
+   Vibe Pack: Direct ("direct") — Clean, sober, utilitarian default
+   Explicit compound rules guarantee clean isolation inside nested swatches.
+   ========================================================================== */
+
+[data-vibe="direct"],
+[data-theme="dark"][data-vibe="direct"] {
+    --rf-bg-canvas: #0b0e14;
+    --rf-bg-surface: #131823;
+    --rf-bg-surface-elevated: #1b2231;
+    --rf-bg-surface-hover: #222b3d;
+    --rf-bg-nav: #0f141e;
+    --rf-bg-input: #0e131d;
+
+    --rf-border-subtle: rgba(148, 163, 184, 0.14);
+    --rf-border-strong: rgba(148, 163, 184, 0.28);
+    --rf-border-focus: #818cf8;
+
+    --rf-text-primary: #f1f5f9;
+    --rf-text-secondary: #94a3b8;
+    --rf-text-muted: #64748b;
+    --rf-text-inverse: #0b0e14;
+
+    --rf-accent: #818cf8;
+    --rf-accent-hover: #6366f1;
+    --rf-accent-subtle: rgba(129, 140, 248, 0.14);
+    --rf-accent-contrast: #ffffff;
+    --rafenely-accent: #818cf8;
+    --rafenely-accent-secondary: #38bdf8;
+    --rafenely-accent-secondary-subtle: rgba(56, 189, 248, 0.12);
+    --rafenely-accent-secondary-border: rgba(56, 189, 248, 0.3);
+
+    --rf-radius-sm: 0.375rem;
+    --rf-radius-md: 0.625rem;
+    --rf-radius-lg: 0.875rem;
+    --rf-radius-xl: 1.25rem;
+
+    --rf-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --rf-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.42);
+    --rf-shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.55);
+
+    --rafenely-canvas-pattern: none;
+    --rafenely-canvas-pattern-size: auto;
+    --rafenely-card-radius: 0.875rem;
+    --rafenely-control-radius: 0.625rem;
+    --rafenely-border-width: 1px;
+    --rafenely-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --rafenely-card-hover-shadow: 0 4px 12px rgba(0, 0, 0, 0.38);
+    --rafenely-card-active-shadow: 0 0 0 1px #818cf8;
+    --rafenely-card-hover-transform: none;
+    --rafenely-card-bg-gradient: none;
+    --rafenely-control-shadow: none;
+    --rafenely-control-shadow-active: none;
+    --rafenely-control-press-transform: none;
+    --rafenely-control-bg-gradient: none;
+    --rafenely-control-active-border: #818cf8;
+    --rafenely-sidebar-shadow: none;
+    --rafenely-nav-active-ring: none;
+    --rafenely-nav-active-ring-peak: none;
+    --rafenely-nav-active-bar-width: 0px;
+    --rafenely-nav-active-bar-color: transparent;
+    --rafenely-nav-active-animation: none;
+    --rafenely-badge-radius: 9999px;
+    --rafenely-badge-bg: rgba(129, 140, 248, 0.14);
+    --rafenely-badge-color: #818cf8;
+    --rafenely-badge-border: transparent;
+    --rafenely-badge-letter-spacing: 0.01em;
+    --rafenely-badge-text-transform: none;
+
+    --rf-border-width: 1px;
+    --rf-control-border-width: 1px;
+    --rf-nav-active-border: transparent;
+    --rf-tactile-press-y: 0px;
+    --rf-tactile-shadow: none;
+    --rf-transition-fast: 140ms ease;
+    --rf-transition-normal: 220ms ease;
+}
+
+[data-theme="light"][data-vibe="direct"] {
+    --rf-bg-canvas: #f8fafc;
+    --rf-bg-surface: #ffffff;
+    --rf-bg-surface-elevated: #ffffff;
+    --rf-bg-surface-hover: #f1f5f9;
+    --rf-bg-nav: #ffffff;
+    --rf-bg-input: #f8fafc;
+
+    --rf-border-subtle: rgba(15, 23, 42, 0.09);
+    --rf-border-strong: rgba(15, 23, 42, 0.2);
+    --rf-border-focus: #4f46e5;
+
+    --rf-text-primary: #0f172a;
+    --rf-text-secondary: #475569;
+    --rf-text-muted: #64748b;
+    --rf-text-inverse: #ffffff;
+
+    --rf-accent: #4f46e5;
+    --rf-accent-hover: #4338ca;
+    --rf-accent-subtle: rgba(79, 70, 229, 0.1);
+    --rf-accent-contrast: #ffffff;
+    --rafenely-accent: #4f46e5;
+    --rafenely-accent-secondary: #0284c7;
+    --rafenely-accent-secondary-subtle: rgba(2, 132, 199, 0.1);
+    --rafenely-accent-secondary-border: rgba(2, 132, 199, 0.28);
+
+    --rf-radius-sm: 0.375rem;
+    --rf-radius-md: 0.625rem;
+    --rf-radius-lg: 0.875rem;
+    --rf-radius-xl: 1.25rem;
+
+    --rf-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+    --rf-shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+    --rf-shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.12);
+
+    --rafenely-canvas-pattern: none;
+    --rafenely-canvas-pattern-size: auto;
+    --rafenely-card-radius: 0.875rem;
+    --rafenely-control-radius: 0.625rem;
+    --rafenely-border-width: 1px;
+    --rafenely-card-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+    --rafenely-card-hover-shadow: 0 4px 12px rgba(15, 23, 42, 0.09);
+    --rafenely-card-active-shadow: 0 0 0 1px #4f46e5;
+    --rafenely-card-hover-transform: none;
+    --rafenely-card-bg-gradient: none;
+    --rafenely-control-shadow: none;
+    --rafenely-control-shadow-active: none;
+    --rafenely-control-press-transform: none;
+    --rafenely-control-bg-gradient: none;
+    --rafenely-control-active-border: #4f46e5;
+    --rafenely-sidebar-shadow: none;
+    --rafenely-nav-active-ring: none;
+    --rafenely-nav-active-ring-peak: none;
+    --rafenely-nav-active-bar-width: 0px;
+    --rafenely-nav-active-bar-color: transparent;
+    --rafenely-nav-active-animation: none;
+    --rafenely-badge-radius: 9999px;
+    --rafenely-badge-bg: rgba(79, 70, 229, 0.1);
+    --rafenely-badge-color: #4f46e5;
+    --rafenely-badge-border: transparent;
+    --rafenely-badge-letter-spacing: 0.01em;
+    --rafenely-badge-text-transform: none;
+
+    --rf-border-width: 1px;
+    --rf-control-border-width: 1px;
+    --rf-nav-active-border: transparent;
+    --rf-tactile-press-y: 0px;
+    --rf-tactile-shadow: none;
+    --rf-transition-fast: 140ms ease;
+    --rf-transition-normal: 220ms ease;
+}
+
+/* ==========================================================================
+   Vibe Pack: Switch Moderno ("nintendo")
+   Dual Joy-Con red/cyan accents, contrasted console chrome, springy tiles,
+   and luminous Switch navigation cursor.
    ========================================================================== */
 
 [data-vibe="nintendo"],
-[data-vibe="nintendo"][data-theme="dark"] {
-    /* Surfaces */
-    --rf-bg-canvas: #141824;
-    --rf-bg-surface: #1d2335;
-    --rf-bg-surface-elevated: #262e45;
-    --rf-bg-surface-hover: #2e3854;
-    --rf-bg-nav: #191f30;
-    --rf-bg-input: #111623;
+[data-theme="dark"][data-vibe="nintendo"] {
+    /* Surfaces — strong contrast between obsidian sidebar and slate console canvas */
+    --rf-bg-canvas: #1c2029;
+    --rf-bg-surface: #252b37;
+    --rf-bg-surface-elevated: #2e3545;
+    --rf-bg-surface-hover: #353e52;
+    --rf-bg-nav: #101319;
+    --rf-bg-input: #171b23;
 
-    /* High-contrast crisp cartridge borders */
-    --rf-border-subtle: rgba(241, 245, 249, 0.24);
-    --rf-border-strong: rgba(241, 245, 249, 0.56);
+    /* Crisp console borders */
+    --rf-border-subtle: rgba(226, 232, 240, 0.2);
+    --rf-border-strong: rgba(226, 232, 240, 0.52);
     --rf-border-focus: #00d2ff;
 
-    /* Vibrant Nintendo-inspired accent palette */
-    --rf-accent: #ff4757;
-    --rf-accent-hover: #ff2e43;
-    --rf-accent-subtle: rgba(255, 71, 87, 0.2);
+    /* Typography colors */
+    --rf-text-primary: #f8fafc;
+    --rf-text-secondary: #cbd5e1;
+    --rf-text-muted: #94a3b8;
+    --rf-text-inverse: #0f131a;
+
+    /* Dual Joy-Con accents: vibrant red + electric cyan */
+    --rf-accent: #ff3c4c;
+    --rf-accent-hover: #ff1f33;
+    --rf-accent-subtle: rgba(255, 60, 76, 0.18);
     --rf-accent-contrast: #ffffff;
+    --rafenely-accent: #ff3c4c;
+    --rafenely-accent-secondary: #00d2ff;
+    --rafenely-accent-secondary-subtle: rgba(0, 210, 255, 0.16);
+    --rafenely-accent-secondary-border: rgba(0, 210, 255, 0.56);
 
     /* Semantic accents tuned for crisp contrast */
     --rf-info: #00d2ff;
@@ -240,52 +477,87 @@
     --rf-error-bg: rgba(255, 82, 99, 0.18);
     --rf-error-border: rgba(255, 82, 99, 0.52);
 
-    /* Cartridge / pill radii */
-    --rf-radius-sm: 0.625rem;
-    --rf-radius-md: 0.95rem;
-    --rf-radius-lg: 1.25rem;
-    --rf-radius-xl: 1.625rem;
+    /* Switch tile radii */
+    --rf-radius-sm: 0.5rem;
+    --rf-radius-md: 0.75rem;
+    --rf-radius-lg: 0.9375rem;
+    --rf-radius-xl: 1.25rem;
 
-    /* Solid tactile shadows & borders */
+    /* Elevation */
+    --rf-shadow-sm: 0 3px 0 #090b10;
+    --rf-shadow-md: 0 5px 0 #090b10, 0 12px 24px rgba(0, 0, 0, 0.34);
+    --rf-shadow-lg: 0 8px 0 #090b10, 0 18px 34px rgba(0, 0, 0, 0.44);
+
+    /* Semantic Vibe Pack tokens */
+    --rafenely-canvas-pattern: radial-gradient(circle at 1px 1px, rgba(0, 210, 255, 0.08) 1px, transparent 0);
+    --rafenely-canvas-pattern-size: 28px 28px;
+    --rafenely-card-radius: 0.9375rem;
+    --rafenely-control-radius: 0.75rem;
+    --rafenely-border-width: 2px;
+    --rafenely-card-shadow: 0 4px 0 #090b10, 0 10px 22px rgba(0, 0, 0, 0.32);
+    --rafenely-card-hover-shadow: 0 6px 0 #090b10, 0 0 0 2px #00d2ff, 0 14px 26px rgba(0, 210, 255, 0.18);
+    --rafenely-card-active-shadow: 0 4px 0 #090b10, 0 0 0 2px #00d2ff;
+    --rafenely-card-hover-transform: translateY(-2px);
+    --rafenely-card-bg-gradient: none;
+    --rafenely-control-shadow: 0 3px 0 #090b10;
+    --rafenely-control-shadow-active: 0 0 0 #090b10;
+    --rafenely-control-press-transform: translateY(3px);
+    --rafenely-control-bg-gradient: none;
+    --rafenely-control-active-border: #ff6b78;
+    --rafenely-sidebar-shadow: 2px 0 18px rgba(0, 0, 0, 0.42);
+    --rafenely-nav-active-ring: 0 0 0 2px #00d2ff, 0 0 14px rgba(0, 210, 255, 0.4);
+    --rafenely-nav-active-ring-peak: 0 0 0 3px #5ce6ff, 0 0 20px rgba(0, 210, 255, 0.64);
+    --rafenely-nav-active-bar-width: 5px;
+    --rafenely-nav-active-bar-color: #00d2ff;
+    --rafenely-nav-active-animation: rf-switch-cursor-glow 2.2s ease-in-out infinite;
+    --rafenely-badge-radius: 9999px;
+    --rafenely-badge-bg: rgba(0, 210, 255, 0.16);
+    --rafenely-badge-color: #00d2ff;
+    --rafenely-badge-border: rgba(0, 210, 255, 0.56);
+    --rafenely-badge-letter-spacing: 0.02em;
+    --rafenely-badge-text-transform: none;
+
+    /* Legacy tactile chrome tokens */
     --rf-border-width: 2px;
     --rf-control-border-width: 2px;
-    --rf-nav-active-border: var(--rf-accent);
-    --rf-shadow-sm: 0 3px 0 #090c14;
-    --rf-shadow-md: 0 5px 0 #090c14;
-    --rf-shadow-lg: 0 8px 0 #090c14;
-    --rf-tactile-shadow: 0 3px 0 #090c14;
-    --rf-tactile-press-y: 2px;
+    --rf-nav-active-border: #00d2ff;
+    --rf-tactile-shadow: 0 3px 0 #090b10;
+    --rf-tactile-press-y: 3px;
 
-    /* Snappy tactile transitions */
-    --rf-transition-fast: 110ms cubic-bezier(0.22, 1, 0.36, 1);
-    --rf-transition-normal: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    /* Elastic spring motion */
+    --rf-transition-fast: 140ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    --rf-transition-normal: 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-[data-vibe="nintendo"][data-theme="light"] {
-    /* Surfaces */
-    --rf-bg-canvas: #f2f4f8;
+[data-theme="light"][data-vibe="nintendo"] {
+    /* Surfaces — Switch Basic White matte canvas contrasted with cool console sidebar */
+    --rf-bg-canvas: #eceff5;
     --rf-bg-surface: #ffffff;
     --rf-bg-surface-elevated: #ffffff;
-    --rf-bg-surface-hover: #edf2ff;
-    --rf-bg-nav: #ffffff;
+    --rf-bg-surface-hover: #f2f7fd;
+    --rf-bg-nav: #dde4ef;
     --rf-bg-input: #f8fafc;
 
-    /* High-contrast crisp cartridge borders */
-    --rf-border-subtle: #cbd5e1;
-    --rf-border-strong: #1e293b;
-    --rf-border-focus: #0099e5;
+    /* Crisp tile borders */
+    --rf-border-subtle: #c5d0e0;
+    --rf-border-strong: #232d3f;
+    --rf-border-focus: #0095d9;
 
     /* Typography colors */
-    --rf-text-primary: #0f172a;
-    --rf-text-secondary: #334155;
-    --rf-text-muted: #64748b;
+    --rf-text-primary: #141a24;
+    --rf-text-secondary: #39465b;
+    --rf-text-muted: #617087;
     --rf-text-inverse: #ffffff;
 
-    /* Vibrant signature red accent */
+    /* Dual Joy-Con accents */
     --rf-accent: #e60012;
     --rf-accent-hover: #c4000f;
-    --rf-accent-subtle: rgba(230, 0, 18, 0.12);
+    --rf-accent-subtle: rgba(230, 0, 18, 0.11);
     --rf-accent-contrast: #ffffff;
+    --rafenely-accent: #e60012;
+    --rafenely-accent-secondary: #0095d9;
+    --rafenely-accent-secondary-subtle: rgba(0, 149, 217, 0.13);
+    --rafenely-accent-secondary-border: rgba(0, 149, 217, 0.5);
 
     /* Semantic accents */
     --rf-info: #0088cc;
@@ -304,11 +576,492 @@
     --rf-error-bg: rgba(230, 0, 18, 0.12);
     --rf-error-border: rgba(230, 0, 18, 0.44);
 
-    /* Solid tactile shadows */
-    --rf-shadow-sm: 0 3px 0 #cbd5e1;
-    --rf-shadow-md: 0 5px 0 #94a3b8;
-    --rf-shadow-lg: 0 8px 0 #64748b;
-    --rf-tactile-shadow: 0 3px 0 #94a3b8;
+    /* Switch tile radii */
+    --rf-radius-sm: 0.5rem;
+    --rf-radius-md: 0.75rem;
+    --rf-radius-lg: 0.9375rem;
+    --rf-radius-xl: 1.25rem;
+
+    /* Elevation */
+    --rf-shadow-sm: 0 3px 0 #b8c5d6;
+    --rf-shadow-md: 0 5px 0 #9bb0c9, 0 10px 20px rgba(15, 23, 42, 0.08);
+    --rf-shadow-lg: 0 8px 0 #7b93b0, 0 16px 32px rgba(15, 23, 42, 0.12);
+
+    /* Semantic Vibe Pack tokens */
+    --rafenely-canvas-pattern: radial-gradient(circle at 1px 1px, rgba(0, 149, 217, 0.11) 1px, transparent 0);
+    --rafenely-canvas-pattern-size: 28px 28px;
+    --rafenely-card-radius: 0.9375rem;
+    --rafenely-control-radius: 0.75rem;
+    --rafenely-border-width: 2px;
+    --rafenely-card-shadow: 0 4px 0 #b8c5d6, 0 8px 18px rgba(15, 23, 42, 0.07);
+    --rafenely-card-hover-shadow: 0 6px 0 #9bb0c9, 0 0 0 2px #0095d9, 0 12px 22px rgba(0, 149, 217, 0.16);
+    --rafenely-card-active-shadow: 0 4px 0 #9bb0c9, 0 0 0 2px #0095d9;
+    --rafenely-card-hover-transform: translateY(-2px);
+    --rafenely-card-bg-gradient: none;
+    --rafenely-control-shadow: 0 3px 0 #98a9bf;
+    --rafenely-control-shadow-active: 0 0 0 #98a9bf;
+    --rafenely-control-press-transform: translateY(3px);
+    --rafenely-control-bg-gradient: none;
+    --rafenely-control-active-border: #a8000d;
+    --rafenely-sidebar-shadow: 2px 0 14px rgba(15, 23, 42, 0.09);
+    --rafenely-nav-active-ring: 0 0 0 2px #0095d9, 0 0 12px rgba(0, 149, 217, 0.34);
+    --rafenely-nav-active-ring-peak: 0 0 0 3px #00b7ff, 0 0 18px rgba(0, 183, 255, 0.5);
+    --rafenely-nav-active-bar-width: 5px;
+    --rafenely-nav-active-bar-color: #0095d9;
+    --rafenely-nav-active-animation: rf-switch-cursor-glow 2.2s ease-in-out infinite;
+    --rafenely-badge-radius: 9999px;
+    --rafenely-badge-bg: rgba(0, 149, 217, 0.13);
+    --rafenely-badge-color: #0082bf;
+    --rafenely-badge-border: rgba(0, 149, 217, 0.5);
+    --rafenely-badge-letter-spacing: 0.02em;
+    --rafenely-badge-text-transform: none;
+
+    /* Legacy tactile chrome tokens */
+    --rf-border-width: 2px;
+    --rf-control-border-width: 2px;
+    --rf-nav-active-border: #0095d9;
+    --rf-tactile-shadow: 0 3px 0 #98a9bf;
+    --rf-tactile-press-y: 3px;
+
+    /* Elastic spring motion */
+    --rf-transition-fast: 140ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    --rf-transition-normal: 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ==========================================================================
+   Vibe Pack: Wii / 3DS ("wii-3ds")
+   Luminous ceramic surfaces, clean CSS micro-grid backdrop, generous radii
+   (18px-24px), and plump capsule buttons with glossy top inset highlights.
+   ========================================================================== */
+
+[data-vibe="wii-3ds"],
+[data-theme="dark"][data-vibe="wii-3ds"] {
+    /* Surfaces — deep console midnight blue + luminous glazed ceramic */
+    --rf-bg-canvas: #0b192b;
+    --rf-bg-surface: #132a45;
+    --rf-bg-surface-elevated: #1a3759;
+    --rf-bg-surface-hover: #21446c;
+    --rf-bg-nav: #0e2238;
+    --rf-bg-input: #0e2035;
+
+    /* Soft aqua ceramic borders */
+    --rf-border-subtle: rgba(125, 211, 252, 0.24);
+    --rf-border-strong: rgba(56, 224, 240, 0.52);
+    --rf-border-focus: #38e0f0;
+
+    /* Typography colors */
+    --rf-text-primary: #eef9ff;
+    --rf-text-secondary: #a8cde4;
+    --rf-text-muted: #76a1be;
+    --rf-text-inverse: #062133;
+
+    /* Bright turquoise + eShop sky aqua */
+    --rf-accent: #22d3ee;
+    --rf-accent-hover: #06b6d4;
+    --rf-accent-subtle: rgba(34, 211, 238, 0.18);
+    --rf-accent-contrast: #062133;
+    --rafenely-accent: #22d3ee;
+    --rafenely-accent-secondary: #7dd3fc;
+    --rafenely-accent-secondary-subtle: rgba(125, 211, 252, 0.16);
+    --rafenely-accent-secondary-border: rgba(125, 211, 252, 0.44);
+
+    /* Semantic accents */
+    --rf-info: #38bdf8;
+    --rf-info-bg: rgba(56, 189, 248, 0.16);
+    --rf-info-border: rgba(56, 189, 248, 0.42);
+
+    --rf-success: #34d399;
+    --rf-success-bg: rgba(52, 211, 153, 0.16);
+    --rf-success-border: rgba(52, 211, 153, 0.42);
+
+    --rf-warning: #fbbf24;
+    --rf-warning-bg: rgba(251, 191, 36, 0.16);
+    --rf-warning-border: rgba(251, 191, 36, 0.44);
+
+    --rf-error: #fb7185;
+    --rf-error-bg: rgba(251, 113, 133, 0.16);
+    --rf-error-border: rgba(251, 113, 133, 0.44);
+
+    /* Generous friendly radii (18px - 24px) */
+    --rf-radius-sm: 1.125rem;
+    --rf-radius-md: 1.25rem;
+    --rf-radius-lg: 1.375rem;
+    --rf-radius-xl: 1.5rem;
+
+    /* Elevation */
+    --rf-shadow-sm: inset 0 1px 0 rgba(207, 250, 254, 0.22), 0 4px 12px rgba(3, 10, 20, 0.38);
+    --rf-shadow-md: inset 0 1px 0 rgba(207, 250, 254, 0.24), 0 10px 26px rgba(3, 10, 20, 0.48);
+    --rf-shadow-lg: inset 0 1px 0 rgba(207, 250, 254, 0.28), 0 16px 38px rgba(3, 10, 20, 0.58);
+
+    /* Semantic Vibe Pack tokens */
+    --rafenely-canvas-pattern:
+        radial-gradient(circle, rgba(56, 224, 240, 0.16) 1px, transparent 1px),
+        repeating-linear-gradient(0deg, rgba(125, 211, 252, 0.045) 0 1px, transparent 1px 22px),
+        repeating-linear-gradient(90deg, rgba(125, 211, 252, 0.045) 0 1px, transparent 1px 22px);
+    --rafenely-canvas-pattern-size: 22px 22px;
+    --rafenely-card-radius: 1.375rem;
+    --rafenely-control-radius: 9999px;
+    --rafenely-border-width: 1.5px;
+    --rafenely-card-shadow: inset 0 1px 0 rgba(207, 250, 254, 0.24), 0 6px 20px rgba(3, 10, 20, 0.42), 0 2px 0 rgba(34, 211, 238, 0.18);
+    --rafenely-card-hover-shadow: inset 0 1px 0 rgba(207, 250, 254, 0.34), 0 10px 24px rgba(3, 10, 20, 0.48), 0 0 0 2px rgba(34, 211, 238, 0.38);
+    --rafenely-card-active-shadow: inset 0 1px 0 rgba(207, 250, 254, 0.34), 0 0 0 2px #22d3ee, 0 8px 18px rgba(34, 211, 238, 0.22);
+    --rafenely-card-hover-transform: translateY(-1px);
+    --rafenely-card-bg-gradient: linear-gradient(180deg, rgba(125, 224, 255, 0.1) 0%, rgba(19, 42, 69, 0) 42%);
+    --rafenely-control-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.26), inset 0 -2px 0 rgba(3, 12, 24, 0.36), 0 3px 8px rgba(3, 12, 24, 0.36);
+    --rafenely-control-shadow-active: inset 0 2px 5px rgba(3, 12, 24, 0.46), 0 1px 2px rgba(3, 12, 24, 0.24);
+    --rafenely-control-press-transform: translateY(1px) scale(0.985);
+    --rafenely-control-bg-gradient: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 56%);
+    --rafenely-control-active-border: #67e8f9;
+    --rafenely-sidebar-shadow: inset -1px 0 0 rgba(125, 211, 252, 0.18), 4px 0 20px rgba(3, 10, 20, 0.36);
+    --rafenely-nav-active-ring: inset 0 2px 0 rgba(255, 255, 255, 0.24), 0 0 0 2px rgba(34, 211, 238, 0.38), 0 4px 12px rgba(34, 211, 238, 0.2);
+    --rafenely-nav-active-ring-peak: inset 0 2px 0 rgba(255, 255, 255, 0.24), 0 0 0 2px rgba(34, 211, 238, 0.38), 0 4px 12px rgba(34, 211, 238, 0.2);
+    --rafenely-nav-active-bar-width: 4px;
+    --rafenely-nav-active-bar-color: #22d3ee;
+    --rafenely-nav-active-animation: none;
+    --rafenely-badge-radius: 9999px;
+    --rafenely-badge-bg: rgba(125, 211, 252, 0.16);
+    --rafenely-badge-color: #7dd3fc;
+    --rafenely-badge-border: rgba(125, 211, 252, 0.44);
+    --rafenely-badge-letter-spacing: 0.02em;
+    --rafenely-badge-text-transform: none;
+
+    /* Legacy tactile chrome tokens */
+    --rf-border-width: 1.5px;
+    --rf-control-border-width: 1.5px;
+    --rf-nav-active-border: rgba(34, 211, 238, 0.65);
+    --rf-tactile-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.26), inset 0 -2px 0 rgba(3, 12, 24, 0.36), 0 3px 8px rgba(3, 12, 24, 0.36);
+    --rf-tactile-press-y: 1px;
+
+    /* Smooth friendly motion */
+    --rf-transition-fast: 150ms cubic-bezier(0.25, 1, 0.5, 1);
+    --rf-transition-normal: 240ms cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+[data-theme="light"][data-vibe="wii-3ds"] {
+    /* Surfaces — porcelain white + Wii Channel / 3DS eShop sky aqua */
+    --rf-bg-canvas: #edf6fc;
+    --rf-bg-surface: #ffffff;
+    --rf-bg-surface-elevated: #ffffff;
+    --rf-bg-surface-hover: #e5f5fe;
+    --rf-bg-nav: #f6fbff;
+    --rf-bg-input: #f7fbff;
+
+    /* Ceramic sky borders */
+    --rf-border-subtle: #bde0f2;
+    --rf-border-strong: #3db3e4;
+    --rf-border-focus: #009bd6;
+
+    /* Typography colors */
+    --rf-text-primary: #14324a;
+    --rf-text-secondary: #3c627e;
+    --rf-text-muted: #62859f;
+    --rf-text-inverse: #ffffff;
+
+    /* Wii sky-aqua + eShop teal */
+    --rf-accent: #009bd6;
+    --rf-accent-hover: #0082b5;
+    --rf-accent-subtle: rgba(0, 155, 214, 0.13);
+    --rf-accent-contrast: #ffffff;
+    --rafenely-accent: #009bd6;
+    --rafenely-accent-secondary: #00a8ac;
+    --rafenely-accent-secondary-subtle: rgba(0, 168, 172, 0.13);
+    --rafenely-accent-secondary-border: rgba(0, 168, 172, 0.42);
+
+    /* Semantic accents */
+    --rf-info: #0284c7;
+    --rf-info-bg: rgba(2, 132, 199, 0.12);
+    --rf-info-border: rgba(2, 132, 199, 0.36);
+
+    --rf-success: #059669;
+    --rf-success-bg: rgba(5, 150, 105, 0.12);
+    --rf-success-border: rgba(5, 150, 105, 0.36);
+
+    --rf-warning: #d97706;
+    --rf-warning-bg: rgba(217, 119, 6, 0.12);
+    --rf-warning-border: rgba(217, 119, 6, 0.36);
+
+    --rf-error: #e11d48;
+    --rf-error-bg: rgba(225, 29, 72, 0.11);
+    --rf-error-border: rgba(225, 29, 72, 0.36);
+
+    /* Generous friendly radii (18px - 24px) */
+    --rf-radius-sm: 1.125rem;
+    --rf-radius-md: 1.25rem;
+    --rf-radius-lg: 1.375rem;
+    --rf-radius-xl: 1.5rem;
+
+    /* Elevation */
+    --rf-shadow-sm: inset 0 2px 0 rgba(255, 255, 255, 0.92), 0 4px 12px rgba(14, 90, 138, 0.08);
+    --rf-shadow-md: inset 0 2px 0 rgba(255, 255, 255, 0.94), 0 10px 24px rgba(14, 90, 138, 0.11);
+    --rf-shadow-lg: inset 0 2px 0 rgba(255, 255, 255, 0.96), 0 16px 36px rgba(14, 90, 138, 0.15);
+
+    /* Semantic Vibe Pack tokens */
+    --rafenely-canvas-pattern:
+        radial-gradient(circle, rgba(2, 160, 212, 0.18) 1px, transparent 1px),
+        repeating-linear-gradient(0deg, rgba(14, 165, 233, 0.055) 0 1px, transparent 1px 20px),
+        repeating-linear-gradient(90deg, rgba(14, 165, 233, 0.04) 0 1px, transparent 1px 20px);
+    --rafenely-canvas-pattern-size: 20px 20px;
+    --rafenely-card-radius: 1.375rem;
+    --rafenely-control-radius: 9999px;
+    --rafenely-border-width: 1.5px;
+    --rafenely-card-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.96), 0 6px 18px rgba(14, 90, 138, 0.09), 0 2px 0 #cce6f5;
+    --rafenely-card-hover-shadow: inset 0 2px 0 rgba(255, 255, 255, 1), 0 10px 22px rgba(0, 155, 214, 0.16), 0 0 0 2px rgba(0, 155, 214, 0.28);
+    --rafenely-card-active-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.95), 0 0 0 2px #009bd6, 0 8px 18px rgba(0, 155, 214, 0.18);
+    --rafenely-card-hover-transform: translateY(-1px);
+    --rafenely-card-bg-gradient: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(232, 247, 255, 0.36) 100%);
+    --rafenely-control-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.88), inset 0 -2px 0 rgba(14, 90, 138, 0.15), 0 3px 6px rgba(14, 90, 138, 0.12);
+    --rafenely-control-shadow-active: inset 0 2px 4px rgba(14, 90, 138, 0.22), 0 1px 1px rgba(14, 90, 138, 0.08);
+    --rafenely-control-press-transform: translateY(1px) scale(0.985);
+    --rafenely-control-bg-gradient: linear-gradient(180deg, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0.08) 54%, rgba(14, 165, 233, 0.05) 100%);
+    --rafenely-control-active-border: #0077a8;
+    --rafenely-sidebar-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.92), 4px 0 18px rgba(14, 90, 138, 0.08);
+    --rafenely-nav-active-ring: inset 0 2px 0 rgba(255, 255, 255, 0.88), 0 0 0 2px rgba(0, 155, 214, 0.28), 0 4px 10px rgba(0, 155, 214, 0.14);
+    --rafenely-nav-active-ring-peak: inset 0 2px 0 rgba(255, 255, 255, 0.88), 0 0 0 2px rgba(0, 155, 214, 0.28), 0 4px 10px rgba(0, 155, 214, 0.14);
+    --rafenely-nav-active-bar-width: 4px;
+    --rafenely-nav-active-bar-color: #009bd6;
+    --rafenely-nav-active-animation: none;
+    --rafenely-badge-radius: 9999px;
+    --rafenely-badge-bg: rgba(0, 168, 172, 0.13);
+    --rafenely-badge-color: #00868a;
+    --rafenely-badge-border: rgba(0, 168, 172, 0.42);
+    --rafenely-badge-letter-spacing: 0.02em;
+    --rafenely-badge-text-transform: none;
+
+    /* Legacy tactile chrome tokens */
+    --rf-border-width: 1.5px;
+    --rf-control-border-width: 1.5px;
+    --rf-nav-active-border: #38bdf8;
+    --rf-tactile-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.88), inset 0 -2px 0 rgba(14, 90, 138, 0.15), 0 3px 6px rgba(14, 90, 138, 0.12);
+    --rf-tactile-press-y: 1px;
+
+    /* Smooth friendly motion */
+    --rf-transition-fast: 150ms cubic-bezier(0.25, 1, 0.5, 1);
+    --rf-transition-normal: 240ms cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* ==========================================================================
+   Vibe Pack: Cartucho Retro ("retro")
+   NES / SNES / Game Boy inspired: sharp 2px-4px corners, bold 2px borders,
+   zero-blur hard offset shadows that collapse cleanly on press, and scanline
+   console backdrop.
+   ========================================================================== */
+
+[data-vibe="retro"],
+[data-theme="dark"][data-vibe="retro"] {
+    /* Surfaces — nocturnal arcade console chassis */
+    --rf-bg-canvas: #121216;
+    --rf-bg-surface: #1b1c22;
+    --rf-bg-surface-elevated: #24262f;
+    --rf-bg-surface-hover: #2d303c;
+    --rf-bg-nav: #0b0b0e;
+    --rf-bg-input: #0f1014;
+
+    /* Thick high-contrast console borders */
+    --rf-border-subtle: #505568;
+    --rf-border-strong: #d8dce8;
+    --rf-border-focus: #39f3a6;
+
+    /* Typography colors */
+    --rf-text-primary: #f6f4ec;
+    --rf-text-secondary: #cac7ba;
+    --rf-text-muted: #979488;
+    --rf-text-inverse: #0b0b0e;
+
+    /* Retro amber/red primary + phosphor green/cyan secondary */
+    --rf-accent: #ff6a2b;
+    --rf-accent-hover: #ff823d;
+    --rf-accent-subtle: rgba(255, 106, 43, 0.2);
+    --rf-accent-contrast: #0b0b0e;
+    --rafenely-accent: #ff6a2b;
+    --rafenely-accent-secondary: #39f3a6;
+    --rafenely-accent-secondary-subtle: rgba(57, 243, 166, 0.15);
+    --rafenely-accent-secondary-border: #39f3a6;
+
+    /* Semantic accents */
+    --rf-info: #4de3ff;
+    --rf-info-bg: rgba(77, 227, 255, 0.16);
+    --rf-info-border: #4de3ff;
+
+    --rf-success: #39f3a6;
+    --rf-success-bg: rgba(57, 243, 166, 0.15);
+    --rf-success-border: #39f3a6;
+
+    --rf-warning: #ffcc33;
+    --rf-warning-bg: rgba(255, 204, 51, 0.16);
+    --rf-warning-border: #ffcc33;
+
+    --rf-error: #ff4d5a;
+    --rf-error-bg: rgba(255, 77, 90, 0.18);
+    --rf-error-border: #ff4d5a;
+
+    /* Crisp retro cartridge corners (2px-4px) */
+    --rf-radius-sm: 2px;
+    --rf-radius-md: 3px;
+    --rf-radius-lg: 4px;
+    --rf-radius-xl: 4px;
+
+    /* Hard zero-blur offset shadows */
+    --rf-shadow-sm: 3px 3px 0 #040406;
+    --rf-shadow-md: 4px 4px 0 #040406;
+    --rf-shadow-lg: 6px 6px 0 #040406;
+
+    /* Semantic Vibe Pack tokens */
+    --rafenely-canvas-pattern:
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.032) 0 1px, transparent 1px 4px),
+        repeating-linear-gradient(90deg, rgba(57, 243, 166, 0.028) 0 1px, transparent 1px 16px);
+    --rafenely-canvas-pattern-size: 16px 16px;
+    --rafenely-card-radius: 3px;
+    --rafenely-control-radius: 2px;
+    --rafenely-border-width: 2px;
+    --rafenely-card-shadow: 4px 4px 0 #040406;
+    --rafenely-card-hover-shadow: 5px 5px 0 #040406;
+    --rafenely-card-active-shadow: 4px 4px 0 #39f3a6;
+    --rafenely-card-hover-transform: translate(-1px, -1px);
+    --rafenely-card-bg-gradient: none;
+    --rafenely-control-shadow: 3px 3px 0 #040406;
+    --rafenely-control-shadow-active: 0 0 0 #040406;
+    --rafenely-control-press-transform: translate(3px, 3px);
+    --rafenely-control-bg-gradient: none;
+    --rafenely-control-active-border: #f6f4ec;
+    --rafenely-sidebar-shadow: 3px 0 0 #040406;
+    --rafenely-nav-active-ring: 3px 3px 0 #040406;
+    --rafenely-nav-active-ring-peak: 3px 3px 0 #040406;
+    --rafenely-nav-active-bar-width: 4px;
+    --rafenely-nav-active-bar-color: #39f3a6;
+    --rafenely-nav-active-animation: none;
+    --rafenely-badge-radius: 2px;
+    --rafenely-badge-bg: rgba(57, 243, 166, 0.15);
+    --rafenely-badge-color: #39f3a6;
+    --rafenely-badge-border: #39f3a6;
+    --rafenely-badge-letter-spacing: 0.08em;
+    --rafenely-badge-text-transform: uppercase;
+
+    /* Legacy tactile chrome tokens */
+    --rf-border-width: 2px;
+    --rf-control-border-width: 2px;
+    --rf-nav-active-border: #ff6a2b;
+    --rf-tactile-shadow: 3px 3px 0 #040406;
+    --rf-tactile-press-y: 3px;
+
+    /* Immediate mechanical snap */
+    --rf-transition-fast: 80ms cubic-bezier(0.2, 0, 0, 1);
+    --rf-transition-normal: 130ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+[data-theme="light"][data-vibe="retro"] {
+    /* Surfaces — classic warm cartridge gray/cream (NES / SNES / Game Boy) */
+    --rf-bg-canvas: #e5e1d6;
+    --rf-bg-surface: #f4f1e8;
+    --rf-bg-surface-elevated: #faf8f2;
+    --rf-bg-surface-hover: #eae5d8;
+    --rf-bg-nav: #d7d2c5;
+    --rf-bg-input: #faf8f2;
+
+    /* Bold cartridge ink borders */
+    --rf-border-subtle: #4b465c;
+    --rf-border-strong: #1c1926;
+    --rf-border-focus: #c41e45;
+
+    /* Typography colors */
+    --rf-text-primary: #1a1724;
+    --rf-text-secondary: #433e54;
+    --rf-text-muted: #655f78;
+    --rf-text-inverse: #faf8f2;
+
+    /* SNES purple primary + classic A/B button crimson secondary */
+    --rf-accent: #563fa8;
+    --rf-accent-hover: #442f8c;
+    --rf-accent-subtle: rgba(86, 63, 168, 0.14);
+    --rf-accent-contrast: #faf8f2;
+    --rafenely-accent: #563fa8;
+    --rafenely-accent-secondary: #c41e45;
+    --rafenely-accent-secondary-subtle: rgba(196, 30, 69, 0.12);
+    --rafenely-accent-secondary-border: #c41e45;
+
+    /* Semantic accents */
+    --rf-info: #1d5fa8;
+    --rf-info-bg: rgba(29, 95, 168, 0.12);
+    --rf-info-border: #1d5fa8;
+
+    --rf-success: #1f7a4c;
+    --rf-success-bg: rgba(31, 122, 76, 0.12);
+    --rf-success-border: #1f7a4c;
+
+    --rf-warning: #b45309;
+    --rf-warning-bg: rgba(180, 83, 9, 0.14);
+    --rf-warning-border: #b45309;
+
+    --rf-error: #c41e45;
+    --rf-error-bg: rgba(196, 30, 69, 0.12);
+    --rf-error-border: #c41e45;
+
+    /* Crisp retro cartridge corners (2px-4px) */
+    --rf-radius-sm: 2px;
+    --rf-radius-md: 3px;
+    --rf-radius-lg: 4px;
+    --rf-radius-xl: 4px;
+
+    /* Hard zero-blur offset shadows */
+    --rf-shadow-sm: 3px 3px 0 #1c1926;
+    --rf-shadow-md: 4px 4px 0 #1c1926;
+    --rf-shadow-lg: 6px 6px 0 #1c1926;
+
+    /* Semantic Vibe Pack tokens */
+    --rafenely-canvas-pattern:
+        repeating-linear-gradient(0deg, rgba(28, 25, 38, 0.045) 0 1px, transparent 1px 4px),
+        repeating-linear-gradient(90deg, rgba(86, 63, 168, 0.042) 0 1px, transparent 1px 16px);
+    --rafenely-canvas-pattern-size: 16px 16px;
+    --rafenely-card-radius: 3px;
+    --rafenely-control-radius: 2px;
+    --rafenely-border-width: 2px;
+    --rafenely-card-shadow: 4px 4px 0 #1c1926;
+    --rafenely-card-hover-shadow: 5px 5px 0 #1c1926;
+    --rafenely-card-active-shadow: 4px 4px 0 #563fa8;
+    --rafenely-card-hover-transform: translate(-1px, -1px);
+    --rafenely-card-bg-gradient: none;
+    --rafenely-control-shadow: 3px 3px 0 #1c1926;
+    --rafenely-control-shadow-active: 0 0 0 #1c1926;
+    --rafenely-control-press-transform: translate(3px, 3px);
+    --rafenely-control-bg-gradient: none;
+    --rafenely-control-active-border: #1c1926;
+    --rafenely-sidebar-shadow: 3px 0 0 #1c1926;
+    --rafenely-nav-active-ring: 3px 3px 0 #1c1926;
+    --rafenely-nav-active-ring-peak: 3px 3px 0 #1c1926;
+    --rafenely-nav-active-bar-width: 4px;
+    --rafenely-nav-active-bar-color: #c41e45;
+    --rafenely-nav-active-animation: none;
+    --rafenely-badge-radius: 2px;
+    --rafenely-badge-bg: rgba(196, 30, 69, 0.12);
+    --rafenely-badge-color: #b0183d;
+    --rafenely-badge-border: #c41e45;
+    --rafenely-badge-letter-spacing: 0.08em;
+    --rafenely-badge-text-transform: uppercase;
+
+    /* Legacy tactile chrome tokens */
+    --rf-border-width: 2px;
+    --rf-control-border-width: 2px;
+    --rf-nav-active-border: #1c1926;
+    --rf-tactile-shadow: 3px 3px 0 #1c1926;
+    --rf-tactile-press-y: 3px;
+
+    /* Immediate mechanical snap */
+    --rf-transition-fast: 80ms cubic-bezier(0.2, 0, 0, 1);
+    --rf-transition-normal: 130ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* ==========================================================================
+   Vibe Pack Animations (global scope so isolated Blazor CSS can invoke them)
+   ========================================================================== */
+
+@keyframes rf-switch-cursor-glow {
+    0%,
+    100% {
+        box-shadow: var(--rafenely-nav-active-ring);
+    }
+
+    50% {
+        box-shadow: var(--rafenely-nav-active-ring-peak, var(--rafenely-nav-active-ring));
+    }
 }
 
 /* ==========================================================================
@@ -359,15 +1112,21 @@
 
 /* ==========================================================================
    Reduced Motion Accessibility
+   Compound selectors match [data-theme][data-vibe] specificity (0,2,0).
    ========================================================================== */
 
 @media (prefers-reduced-motion: reduce) {
     :root,
-    [data-vibe="direct"],
-    [data-vibe="nintendo"] {
+    [data-theme="dark"],
+    [data-theme="light"],
+    [data-vibe],
+    [data-theme][data-vibe] {
         --rf-transition-fast: 0ms linear;
         --rf-transition-normal: 0ms linear;
         --rf-tactile-press-y: 0px;
+        --rafenely-control-press-transform: none;
+        --rafenely-card-hover-transform: none;
+        --rafenely-nav-active-animation: none;
     }
 }
 

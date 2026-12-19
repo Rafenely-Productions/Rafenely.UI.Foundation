@@ -73,8 +73,18 @@ public sealed class SettingsPageTests : BunitContext
         // Verify built-in + custom vibe packs and custom ISettingSection render
         Assert.NotNull(cut.Find("[data-vibe-option='direct']"));
         Assert.NotNull(cut.Find("[data-vibe-option='nintendo']"));
+        Assert.NotNull(cut.Find("[data-vibe-option='wii-3ds']"));
+        Assert.NotNull(cut.Find("[data-vibe-option='retro']"));
         Assert.NotNull(cut.Find("[data-vibe-option='studio']"));
         Assert.Single(cut.FindAll("[data-setting-section]"));
+
+        // Verify each vibe pack card renders a live self-styled swatch with explicit data-vibe and data-theme
+        foreach (var expectedVibe in new[] { "direct", "nintendo", "wii-3ds", "retro", "studio" })
+        {
+            var swatch = cut.Find($"[data-vibe-option='{expectedVibe}'] .rf-vibe-swatch");
+            Assert.Equal(expectedVibe, swatch.GetAttribute("data-vibe"));
+            Assert.Equal("dark", swatch.GetAttribute("data-theme"));
+        }
 
         // Verify live 1-line previews exist for all three surfaces
         Assert.Contains("rafenely-surface-ui", cut.Find("[data-surface-preview='ui']").ClassName ?? string.Empty);
@@ -166,6 +176,61 @@ public sealed class SettingsPageTests : BunitContext
             Assert.Equal("auto", shell.GetAttribute("data-nav-mode"));
             Assert.Equal("comfortable", shell.GetAttribute("data-density"));
             Assert.Contains("--rafenely-font-scale: 1.00;", shell.GetAttribute("style") ?? string.Empty);
+        });
+    }
+
+    [Fact]
+    public void SettingsPage_ShouldRenderAllFourBuiltInVibeSwatchesAndSwitchBetweenWii3dsAndRetroLive()
+    {
+        Services.AddRafenelyUI(options => options.AddSettingsSection<FirstSettingSection>());
+        var preferences = Services.GetRequiredService<IPreferencesStore>();
+
+        var cut = Render<RafenelyMainLayout>(parameters => parameters
+            .Add(p => p.Body, (RenderFragment)(builder =>
+            {
+                builder.OpenComponent<SettingsPage>(0);
+                builder.CloseComponent();
+            })));
+
+        var vibeCards = cut.FindAll("[data-vibe-option]");
+        Assert.Equal(4, vibeCards.Count);
+        Assert.Equal(
+            ["direct", "nintendo", "wii-3ds", "retro"],
+            vibeCards.Select(c => c.GetAttribute("data-vibe-option") ?? string.Empty).ToArray());
+
+        var swatches = cut.FindAll(".rf-vibe-swatch");
+        Assert.Equal(4, swatches.Count);
+        Assert.Equal(
+            ["direct", "nintendo", "wii-3ds", "retro"],
+            swatches.Select(s => s.GetAttribute("data-vibe") ?? string.Empty).ToArray());
+        Assert.All(swatches, s => Assert.Equal("dark", s.GetAttribute("data-theme")));
+
+        // Switch to Wii / 3DS and verify shell, persistence, and setting section preservation
+        cut.Find("[data-vibe-option='wii-3ds']").Click();
+        cut.WaitForAssertion(() =>
+        {
+            Assert.Equal("wii-3ds", cut.Find(".rf-shell").GetAttribute("data-vibe"));
+            Assert.Equal("true", cut.Find("[data-vibe-option='wii-3ds']").GetAttribute("aria-pressed"));
+            Assert.Equal("wii-3ds", preferences.Get(AppearancePreferenceKeys.VibePack, string.Empty));
+        });
+
+        // Switch to Light theme and verify every swatch reflects data-theme="light"
+        cut.Find("[data-theme-option='light']").Click();
+        cut.WaitForAssertion(() =>
+        {
+            Assert.Equal("light", cut.Find(".rf-shell").GetAttribute("data-theme"));
+            Assert.All(cut.FindAll(".rf-vibe-swatch"), s => Assert.Equal("light", s.GetAttribute("data-theme")));
+        });
+
+        // Switch to Cartucho Retro and verify shell, persistence, and ISettingSection stay intact
+        cut.Find("[data-vibe-option='retro']").Click();
+        cut.WaitForAssertion(() =>
+        {
+            Assert.Equal("retro", cut.Find(".rf-shell").GetAttribute("data-vibe"));
+            Assert.Equal("true", cut.Find("[data-vibe-option='retro']").GetAttribute("aria-pressed"));
+            Assert.Equal("false", cut.Find("[data-vibe-option='wii-3ds']").GetAttribute("aria-pressed"));
+            Assert.Equal("retro", preferences.Get(AppearancePreferenceKeys.VibePack, string.Empty));
+            Assert.Single(cut.FindAll("[data-setting-section]"));
         });
     }
 

@@ -8,7 +8,7 @@ namespace Rafenely.UI.Foundation.Tests;
 public sealed class VibePackRegistryTests
 {
     [Fact]
-    public void AddRafenelyUI_ShouldRegisterBuiltInDirectAndNintendoVibePacks()
+    public void AddRafenelyUI_ShouldRegisterAllFourBuiltInVibePacksWithDirectDefault()
     {
         var services = new ServiceCollection();
         services.AddRafenelyUI();
@@ -16,7 +16,15 @@ public sealed class VibePackRegistryTests
         using var provider = services.BuildServiceProvider();
         var registry = provider.GetRequiredService<IVibePackRegistry>();
 
-        Assert.Equal(2, registry.Packs.Count);
+        Assert.Equal(4, registry.Packs.Count);
+        Assert.Equal(
+            [
+                BuiltInVibePacks.DirectId,
+                BuiltInVibePacks.NintendoId,
+                BuiltInVibePacks.Wii3dsId,
+                BuiltInVibePacks.RetroId
+            ],
+            registry.Packs.Select(p => p.Id).ToArray());
         Assert.Equal(BuiltInVibePacks.DirectId, registry.DefaultPack.Id);
 
         Assert.True(registry.TryGetById("direct", out var direct));
@@ -27,12 +35,29 @@ public sealed class VibePackRegistryTests
         Assert.False(direct.EnableTactileMotion);
 
         Assert.True(registry.TryGetById("NINTENDO", out var nintendo));
-        Assert.Equal("Nintendo", nintendo.DisplayName);
+        Assert.Equal("nintendo", nintendo.Id);
+        Assert.Equal("Switch Moderno", nintendo.DisplayName);
         Assert.Equal("nintendo", nintendo.CssAttributeValue);
         Assert.True(nintendo.SupportsDarkMode);
         Assert.True(nintendo.SupportsLightMode);
         Assert.True(nintendo.EnableTactileMotion);
         Assert.Equal("nintendo-tactile", nintendo.SoundProfileId);
+
+        Assert.True(registry.TryGetById("WII-3DS", out var wii3ds));
+        Assert.Equal("wii-3ds", wii3ds.Id);
+        Assert.Equal("Wii / 3DS", wii3ds.DisplayName);
+        Assert.Equal("wii-3ds", wii3ds.CssAttributeValue);
+        Assert.True(wii3ds.SupportsDarkMode);
+        Assert.True(wii3ds.SupportsLightMode);
+        Assert.True(wii3ds.EnableTactileMotion);
+
+        Assert.True(registry.TryGetById("RETRO", out var retro));
+        Assert.Equal("retro", retro.Id);
+        Assert.Equal("Cartucho Retro", retro.DisplayName);
+        Assert.Equal("retro", retro.CssAttributeValue);
+        Assert.True(retro.SupportsDarkMode);
+        Assert.True(retro.SupportsLightMode);
+        Assert.True(retro.EnableTactileMotion);
     }
 
     [Fact]
@@ -54,7 +79,7 @@ public sealed class VibePackRegistryTests
         using var provider = services.BuildServiceProvider();
         var registry = provider.GetRequiredService<IVibePackRegistry>();
 
-        Assert.Equal(3, registry.Packs.Count);
+        Assert.Equal(5, registry.Packs.Count);
         Assert.Equal("arcade", registry.DefaultPack.Id);
         Assert.Equal("arcade-crt", registry.DefaultPack.CssAttributeValue);
         Assert.Equal("arcade-blip", registry.DefaultPack.SoundProfileId);
@@ -77,7 +102,7 @@ public sealed class VibePackRegistryTests
 
         var registry = new VibePackRegistry([customNintendo]);
 
-        Assert.Equal(2, registry.Packs.Count);
+        Assert.Equal(4, registry.Packs.Count);
         Assert.True(registry.TryGetById("nintendo", out var resolved));
         Assert.Equal("Nintendo Custom", resolved.DisplayName);
         Assert.Equal("custom-sfx", resolved.SoundProfileId);

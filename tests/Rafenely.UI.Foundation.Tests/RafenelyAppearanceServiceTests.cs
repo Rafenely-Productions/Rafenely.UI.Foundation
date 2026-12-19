@@ -249,4 +249,37 @@ public sealed class RafenelyAppearanceServiceTests
         Assert.Equal(1, reloadedEvents);
         Assert.Equal(UiDensity.Comfortable, service.Current.Density);
     }
+
+    [Theory]
+    [InlineData(BuiltInVibePacks.Wii3dsId, "wii-3ds", "Wii / 3DS")]
+    [InlineData(BuiltInVibePacks.RetroId, "retro", "Cartucho Retro")]
+    public async Task SetVibePackAsync_ShouldPersistAndReloadBuiltInWii3dsAndRetroPacks(
+        string packId,
+        string expectedCssValue,
+        string expectedDisplayName)
+    {
+        var store = new InMemoryPreferencesStore();
+        var registry = new VibePackRegistry();
+        var options = new RafenelyUIOptions();
+        var service = new RafenelyAppearanceService(store, registry, options);
+
+        var changeEvents = 0;
+        service.Changed += () => changeEvents++;
+
+        await service.SetVibePackAsync(packId);
+
+        Assert.Equal(1, changeEvents);
+        Assert.Equal(packId, service.Current.VibePackId);
+        Assert.Equal(expectedCssValue, service.ActiveVibePack.CssAttributeValue);
+        Assert.Equal(expectedDisplayName, service.ActiveVibePack.DisplayName);
+        Assert.Equal(packId, store.Get(AppearancePreferenceKeys.VibePack, string.Empty));
+
+        await service.SetThemeAsync(RafenelyUIOptions.LightTheme);
+        Assert.Equal(RafenelyUIOptions.LightTheme, service.Current.Theme);
+
+        var reloadedService = new RafenelyAppearanceService(store, registry, options);
+        Assert.Equal(packId, reloadedService.Current.VibePackId);
+        Assert.Equal(expectedCssValue, reloadedService.ActiveVibePack.CssAttributeValue);
+        Assert.Equal(RafenelyUIOptions.LightTheme, reloadedService.Current.Theme);
+    }
 }

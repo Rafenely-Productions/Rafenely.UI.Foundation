@@ -13,7 +13,8 @@ public sealed class VibePackRegistry : IVibePackRegistry
 
     /// <summary>
     /// Initializes a new instance of <see cref="VibePackRegistry"/> seeded with built-in vibe packs
-    /// (<see cref="BuiltInVibePacks.Direct"/> and <see cref="BuiltInVibePacks.Nintendo"/>) plus optional custom packs.
+    /// (<see cref="BuiltInVibePacks.Direct"/>, <see cref="BuiltInVibePacks.Nintendo"/>,
+    /// <see cref="BuiltInVibePacks.Wii3ds"/>, and <see cref="BuiltInVibePacks.Retro"/>) plus optional custom packs.
     /// </summary>
     /// <param name="customPacks">Optional application-defined vibe packs to register or override.</param>
     /// <param name="defaultVibePackId">Optional default vibe pack identifier. Falls back to <see cref="BuiltInVibePacks.DirectId"/>.</param>
