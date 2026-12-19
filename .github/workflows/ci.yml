@@ -1,0 +1,145 @@
+name: CI (.NET 11)
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+    branches: [main, dev]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: build-and-test
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 11 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '11.0.x'
+
+      - name: Restore dependencies
+        run: dotnet restore Rafenely.UI.Foundation.sln
+
+      - name: Build (Release -warnaserror)
+        run: >
+          dotnet build Rafenely.UI.Foundation.sln
+          --configuration Release
+          --no-restore
+          -warnaserror
+
+      - name: Test with TRX & XPlat Code Coverage
+        run: >
+          dotnet test Rafenely.UI.Foundation.sln
+          --configuration Release
+          --no-build
+          --logger "trx;LogFileName=test-results.trx"
+          --results-directory ./TestResults
+          --collect:"XPlat Code Coverage"
+
+      - name: Generate Test & Coverage Summary
+        if: always()
+        run: |
+          {
+            echo "## CI Summary — Rafenely.UI.Foundation"
+            echo ""
+            echo "- **Solution:** \`Rafenely.UI.Foundation.sln\`"
+            echo "- **Configuration:** \`Release\` (\`-warnaserror\`)"
+            echo ""
+            python3 - <<'PY'
+          import glob
+          import sys
+          import xml.etree.ElementTree as ET
+
+          trx_files = sorted(glob.glob("./TestResults/**/*.trx", recursive=True))
+          if not trx_files:
+              print("### Resultados de Pruebas")
+              print("")
+              print("No se encontraron archivos `test-results.trx` en `./TestResults`.")
+              sys.exit(0)
+
+          total = executed = passed = failed = skipped = errors = 0
+          outcomes = []
+
+          for path in trx_files:
+              tree = ET.parse(path)
+              root = tree.getroot()
+              ns = root.tag.split("}")[0] + "}" if root.tag.startswith("{") else ""
+              summary = root.find(f"{ns}ResultSummary")
+              if summary is not None:
+                  outcome = summary.attrib.get("outcome")
+                  if outcome:
+                      outcomes.append(outcome)
+                  counters = summary.find(f"{ns}Counters")
+                  if counters is not None:
+                      t = int(counters.attrib.get("total", "0"))
+                      e = int(counters.attrib.get("executed", "0"))
+                      p = int(counters.attrib.get("passed", "0"))
+                      f = int(counters.attrib.get("failed", "0"))
+                      err = int(counters.attrib.get("error", "0"))
+                      not_exec = int(counters.attrib.get("notExecuted", "0"))
+                      total += t
+                      executed += e
+                      passed += p
+                      failed += f
+                      errors += err
+                      skipped += not_exec if not_exec else max(0, t - e)
+
+          overall = "Failed" if ("Failed" in outcomes or failed > 0 or errors > 0) else (outcomes[0] if outcomes else "Unknown")
+          print("### Resultados de Pruebas (`test-results.trx`)")
+          print("")
+          print("| Estado | Total | Ejecutadas | Pasadas | Fallidas | Omitidas |")
+          print("| :--- | :---: | :---: | :---: | :---: | :---: |")
+          print(f"| `{overall}` | {total} | {executed} | {passed} | {failed} | {skipped} |")
+          PY
+            echo ""
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          COVERAGE_FILES=$(find ./TestResults -name 'coverage.cobertura.xml' 2>/dev/null || true)
+          if [ -z "$COVERAGE_FILES" ]; then
+            {
+              echo "### Cobertura de Código"
+              echo ""
+              echo "No se generaron archivos \`coverage.cobertura.xml\` en esta ejecución."
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          export PATH="$PATH:$HOME/.dotnet/tools"
+          if ! command -v reportgenerator >/dev/null 2>&1; then
+            dotnet tool install --global dotnet-reportgenerator-globaltool
+          fi
+
+          reportgenerator \
+            -reports:"./TestResults/**/coverage.cobertura.xml" \
+            -targetdir:"./TestResults/CoverageReport" \
+            -reporttypes:"MarkdownSummaryGithub;HtmlInline_AzurePipelines;Cobertura" \
+            -assemblyfilters:"+*;-Rafenely.UI.Foundation.Tests" \
+            -title:"Rafenely.UI.Foundation — Code Coverage (.NET 11)"
+
+          {
+            cat ./TestResults/CoverageReport/SummaryGithub.md
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload Test & Coverage Artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results-and-coverage
+          path: ./TestResults
+          retention-days: 7
+          if-no-files-found: warn
